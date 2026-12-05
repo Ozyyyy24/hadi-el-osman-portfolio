@@ -112,8 +112,8 @@ footer{font-size:14px;color:var(--ink2);padding:20px 0 30px}
 .blk li::marker{color:var(--acc)}
 .note{color:var(--ink2);font-size:15px;margin-top:10px;max-width:72ch}
 table{border-collapse:collapse;width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;font-size:16px}
-th,td{padding:10px 14px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
-th:first-child,td:first-child{text-align:left;white-space:normal}
+th,td{padding:10px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+td.n,th.n{text-align:right;white-space:nowrap}
 thead th{font-family:var(--head);font-size:16px;color:var(--ink2);background:color-mix(in srgb,var(--line) 35%,transparent)}
 tbody tr:last-child td{border-bottom:0}
 .steps{display:flex;flex-wrap:wrap;gap:10px;counter-reset:s}
@@ -171,6 +171,7 @@ tbody tr:last-child td{border-bottom:0}
 <script>
 {
 const view=document.getElementById('view');
+const isNum=s=>/^[\s\d.,+\-−±≈%°×~()]+(\s?[A-Za-z°%·³²]{0,5})?$/.test(String(s))&&String(s).length<22;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let C=null,uid=0,CODES={},CHARTS=[],CALC=false,TCALC=false,SSIM=false,LIVE=[];
 
@@ -224,7 +225,7 @@ function block(b){
  if(b.t==='solarsim'){SSIM=true;return `<div class="blk">${h}<div class="sim"><div class="lamp"><div class="st" id="ss"></div><div class="leds"><span id="lg">Green LED</span><span id="ly">Yellow LED</span><span id="lm">Motor off</span></div>
    <div class="track"><div class="panel" id="sp"></div></div></div>
    <div class="sbtn"><button type="button" data-in="deploy">Deploy switch</button><button type="button" data-in="retract">Retract switch</button><button type="button" data-in="fault">Speed or angle out of limits</button><button type="button" data-in="reset">Reset rig</button></div></div>${n}</div>`}
- if(b.t==='table')return `<div class="blk">${h}<div class="scroll"><table><thead><tr>${b.head.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${b.rows.map(r=>`<tr>${r.map(x=>`<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${n}</div>`;
+ if(b.t==='table')return `<div class="blk">${h}<div class="scroll"><table><thead><tr>${b.head.map((x,k)=>`<th${k&&b.rows.every(r=>isNum(r[k]))?' class="n"':''}>${esc(x)}</th>`).join('')}</tr></thead><tbody>${b.rows.map(r=>`<tr>${r.map((x,k)=>`<td${k&&isNum(x)?' class="n"':''}>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${n}</div>`;
  return '';
 }
 
