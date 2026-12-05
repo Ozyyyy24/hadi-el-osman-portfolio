@@ -1332,10 +1332,6 @@
     "OTA"
    ],
    "summary": "A standalone touchscreen alarm clock on an ESP32-S3 bar display, with scheduled alarms, a photo display, a music player and a phone configuration page, built to work fully offline.",
-   "stat": [
-    "v4.6",
-    "firmware, over-the-air updates"
-   ],
    "facts": [
     [
      "Hardware",
@@ -1356,6 +1352,16 @@
      "h": "The brief",
      "p": [
       "A bedside clock that behaves like a phone's clock app but needs no phone. It had to keep time and ring alarms with no internet, stay completely dark overnight, and still be easy to set up and change from a phone."
+     ]
+    },
+    {
+     "t": "figs",
+     "wide": true,
+     "items": [
+      [
+       "clock_hardware.svg",
+       "Hardware block diagram: ESP32-S3 with display, clock, audio, storage and I/O over QSPI, I²C, I²S and SDMMC"
+      ]
      ]
     },
     {
@@ -1419,6 +1425,42 @@
      ]
     },
     {
+     "t": "figs",
+     "wide": true,
+     "items": [
+      [
+       "clock_states.svg",
+       "Alarm and screen state machine, including the automatic rest-and-repeat cycle"
+      ]
+     ]
+    },
+    {
+     "t": "figs",
+     "h": "Screens",
+     "items": [
+      [
+       "clock_wifi.png",
+       "First-time Wi-Fi setup: a QR code joins the clock's own hotspot and opens the setup page"
+      ],
+      [
+       "clock_settings.png",
+       "Settings: alarm volume, ringtone and the overnight screen-off window"
+      ],
+      [
+       "clock_editor.png",
+       "Task editor with day, time, reminder and repeat options"
+      ],
+      [
+       "clock_keyboard.png",
+       "On-screen keyboard built for the 640 × 172 display"
+      ],
+      [
+       "clock_planner.png",
+       "Planner with overdue and repeating tasks"
+      ]
+     ]
+    },
+    {
      "t": "list",
      "h": "Built-in test modes",
      "items": [
@@ -1436,7 +1478,8 @@
     }
    ],
    "source": "Personal project · Waveshare ESP32-S3-Touch-LCD-3.49",
-   "num": "06"
+   "num": "06",
+   "img": "clock_wifi.png"
   },
   {
    "id": "axle",

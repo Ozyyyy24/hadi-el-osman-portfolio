@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 440" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0f2a44"/></marker>
+  </defs>
+  <rect width="1000" height="440" fill="#ffffff"/>
+  <text x="500" y="30" text-anchor="middle" font-size="18" font-weight="600" fill="#0f2a44">Hardware block diagram</text>
+
+  <!-- MCU -->
+  <rect x="380" y="150" width="240" height="140" rx="10" fill="#0f2a44"/>
+  <text x="500" y="195" text-anchor="middle" font-size="20" font-weight="700" fill="#fff">ESP32-S3</text>
+  <text x="500" y="220" text-anchor="middle" font-size="13" fill="#c9d6e4">Dual-core 240 MHz, Wi-Fi</text>
+  <text x="500" y="240" text-anchor="middle" font-size="13" fill="#c9d6e4">16 MB flash, 8 MB PSRAM</text>
+  <text x="500" y="260" text-anchor="middle" font-size="13" fill="#c9d6e4">Arduino + LVGL 8</text>
+
+  <!-- left column -->
+  <g font-size="14" fill="#13202e">
+    <rect x="40" y="60" width="240" height="70" rx="8" fill="#e7ecf2" stroke="#0f2a44" stroke-width="1.5"/>
+    <text x="160" y="90" text-anchor="middle" font-weight="600">Touch LCD 640 × 172</text>
+    <text x="160" y="112" text-anchor="middle" font-size="12" fill="#44546a">AXS15231 controller, QSPI</text>
+
+    <rect x="40" y="185" width="240" height="70" rx="8" fill="#e7ecf2" stroke="#0f2a44" stroke-width="1.5"/>
+    <text x="160" y="215" text-anchor="middle" font-weight="600">Real-time clock</text>
+    <text x="160" y="237" text-anchor="middle" font-size="12" fill="#44546a">PCF85063, keeps time offline</text>
+
+    <rect x="40" y="310" width="240" height="70" rx="8" fill="#e7ecf2" stroke="#0f2a44" stroke-width="1.5"/>
+    <text x="160" y="340" text-anchor="middle" font-weight="600">IO expander</text>
+    <text x="160" y="362" text-anchor="middle" font-size="12" fill="#44546a">TCA9554, buttons and power</text>
+  </g>
+
+  <!-- right column -->
+  <g font-size="14" fill="#13202e">
+    <rect x="720" y="60" width="240" height="70" rx="8" fill="#fdeee6" stroke="#c2410c" stroke-width="1.5"/>
+    <text x="840" y="90" text-anchor="middle" font-weight="600">Audio codec → speaker</text>
+    <text x="840" y="112" text-anchor="middle" font-size="12" fill="#44546a">ES8311, I²S, MP3 ringtones</text>
+
+    <rect x="720" y="185" width="240" height="70" rx="8" fill="#fdeee6" stroke="#c2410c" stroke-width="1.5"/>
+    <text x="840" y="215" text-anchor="middle" font-weight="600">Microphone ADC</text>
+    <text x="840" y="237" text-anchor="middle" font-size="12" fill="#44546a">ES7210, voice and level tests</text>
+
+    <rect x="720" y="310" width="240" height="70" rx="8" fill="#e7ecf2" stroke="#0f2a44" stroke-width="1.5"/>
+    <text x="840" y="340" text-anchor="middle" font-weight="600">microSD card</text>
+    <text x="840" y="362" text-anchor="middle" font-size="12" fill="#44546a">Photos, music, data folders</text>
+  </g>
+
+  <!-- links -->
+  <g stroke="#0f2a44" stroke-width="2" fill="none">
+    <path d="M280 95 L380 175" marker-end="url(#ah)" marker-start="url(#ah)"/>
+    <path d="M280 220 L380 220" marker-end="url(#ah)" marker-start="url(#ah)"/>
+    <path d="M280 345 L380 265" marker-end="url(#ah)" marker-start="url(#ah)"/>
+    <path d="M620 175 L720 95" marker-end="url(#ah)"/>
+    <path d="M720 220 L620 220" marker-end="url(#ah)"/>
+    <path d="M620 265 L720 345" marker-end="url(#ah)" marker-start="url(#ah)"/>
+  </g>
+  <g font-size="12" fill="#7a8798">
+    <text x="318" y="125">QSPI + I²C</text>
+    <text x="305" y="212">I²C</text>
+    <text x="318" y="320">I²C</text>
+    <text x="650" y="125">I²S</text>
+    <text x="650" y="212">I²S</text>
+    <text x="645" y="320">SDMMC</text>
+  </g>
+
+  <!-- wifi -->
+  <rect x="400" y="340" width="200" height="60" rx="8" fill="#fff" stroke="#2f6fb3" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="500" y="366" text-anchor="middle" font-size="14" font-weight="600" fill="#2f6fb3">Wi-Fi (optional)</text>
+  <text x="500" y="386" text-anchor="middle" font-size="12" fill="#44546a">NTP · phone page · OTA updates</text>
+  <path d="M500 290 L500 340" stroke="#2f6fb3" stroke-width="2" stroke-dasharray="6 4" fill="none"/>
+</svg>

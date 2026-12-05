@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 380" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#0f2a44"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#c2410c"/></marker>
+  </defs>
+  <rect width="1000" height="380" fill="#ffffff"/>
+  <text x="500" y="30" text-anchor="middle" font-size="18" font-weight="600" fill="#0f2a44">Alarm and screen state machine</text>
+
+  <g font-size="15" font-weight="600" text-anchor="middle">
+    <rect x="40" y="140" width="170" height="70" rx="35" fill="#13202e"/>
+    <text x="125" y="172" fill="#fff">Night</text>
+    <text x="125" y="192" fill="#c9d6e4" font-size="12" font-weight="400">screen black</text>
+
+    <rect x="300" y="140" width="170" height="70" rx="35" fill="#c2410c"/>
+    <text x="385" y="172" fill="#fff">Ringing</text>
+    <text x="385" y="192" fill="#fde5d8" font-size="12" font-weight="400">max 5 min</text>
+
+    <rect x="560" y="50" width="170" height="70" rx="35" fill="#e7ecf2" stroke="#0f2a44" stroke-width="1.5"/>
+    <text x="645" y="82" fill="#0f2a44">Snoozed</text>
+    <text x="645" y="102" fill="#44546a" font-size="12" font-weight="400">9 min, dimmed</text>
+
+    <rect x="560" y="230" width="170" height="70" rx="35" fill="#e7ecf2" stroke="#0f2a44" stroke-width="1.5"/>
+    <text x="645" y="262" fill="#0f2a44">Auto-rest</text>
+    <text x="645" y="282" fill="#44546a" font-size="12" font-weight="400">5 min, up to 6 rounds</text>
+
+    <rect x="800" y="140" width="170" height="70" rx="35" fill="#2f6fb3"/>
+    <text x="885" y="172" fill="#fff">Home</text>
+    <text x="885" y="192" fill="#dbe8f6" font-size="12" font-weight="400">photos and apps</text>
+  </g>
+
+  <g stroke="#0f2a44" stroke-width="2" fill="none">
+    <path d="M210 175 L300 175" marker-end="url(#a)"/>
+    <path d="M470 160 C510 120 530 95 560 88" marker-end="url(#a)"/>
+    <path d="M560 70 C500 50 430 90 400 140" marker-end="url(#a)"/>
+    <path d="M470 190 C510 230 530 255 560 262" marker-end="url(#a)"/>
+    <path d="M560 285 C500 310 430 260 400 210" marker-end="url(#a)"/>
+    <path d="M470 175 L800 175" marker-end="url(#b)" stroke="#c2410c"/>
+    <path d="M885 210 C880 340 140 340 125 210" marker-end="url(#a)" stroke-dasharray="6 4"/>
+  </g>
+  <g font-size="13" fill="#44546a">
+    <text x="215" y="165">alarm due</text>
+    <text x="478" y="105">Snooze</text>
+    <text x="455" y="62">9 min up</text>
+    <text x="480" y="252">no response</text>
+    <text x="455" y="318">5 min up</text>
+    <text x="610" y="168" fill="#c2410c" font-weight="600">Stop</text>
+    <text x="440" y="345">screen-off time (22:00) or Screen off</text>
+  </g>
+  <text x="125" y="240" text-anchor="middle" font-size="12" fill="#7a8798">tap: time shown dimmed for 8 s</text>
+</svg>
