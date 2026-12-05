@@ -1088,33 +1088,69 @@
      "t": "text",
      "h": "Fall detection on mmWave radar",
      "p": [
-      "On a TI IWR6843AOP radar mounted on a wall at about 2 m, I ran TI's 3D people-tracking configuration and extended the Industrial Visualizer, run from source in Python, with fall detection built on the PC side rather than in firmware. Detection follows a tracked person's height, and a fall is flagged when the height drops sharply and stays low.",
-      "I also added target-tracking plots and automated data logging. The logging produced repeatable test data for tuning the detection logic, so each change could be judged on the same recordings."
+      "On a TI IWR6843AOP radar, I ran TI's 3D people-tracking firmware and tuned its configuration for falls. The tracker normally drops a motionless target after 3.75 s, so I extended that to 10 s, because a fallen person is still. I also raised the acceleration limit so fast falls are not rejected as outliers, and enabled fine-motion detection to keep breathing-level movement.",
+      "Testing showed TI's height-drop detector was not good enough. Fast sitting and walking quickly away both read as falls, slow descents did not trigger, and absolute height was unreliable, with a lying person reading 1.35 m. Relative height change was the usable signal, so I designed a replacement in Python built on a labelled recording pipeline and several features rather than height alone."
      ]
     },
     {
      "t": "steps",
-     "h": "Fall detection logic",
+     "h": "Replacement detector design",
      "items": [
       [
-       "Track",
-       "3D point cloud to tracked targets"
+       "Record",
+       "Labelled sessions at 20 frames per second"
       ],
       [
-       "Measure",
-       "Height of each target over time"
+       "Extract",
+       "Position, velocity and height per track"
       ],
       [
-       "Trigger",
-       "Sharp drop in height"
+       "Combine",
+       "Height collapse, velocity and post-fall stillness"
       ],
       [
        "Confirm",
-       "Target stays low"
+       "Person stays low and still"
       ],
       [
        "Alert",
        "Flag a fall and log it"
+      ]
+     ]
+    },
+    {
+     "t": "table",
+     "h": "Radar configuration",
+     "head": [
+      "Setting",
+      "Value",
+      "Why"
+     ],
+     "rows": [
+      [
+       "Frame period",
+       "50 ms (20 fps)",
+       "Enough samples to resolve a fall"
+      ],
+      [
+       "Range resolution",
+       "about 12.6 cm",
+       "From the 1.19 GHz chirp sweep"
+      ],
+      [
+       "Field of view",
+       "±70° azimuth and elevation",
+       "Covers a room from one wall"
+      ],
+      [
+       "Static target retention",
+       "3.75 s raised to 10 s",
+       "Keeps tracking a person after they fall"
+      ],
+      [
+       "Maximum acceleration",
+       "1.0 in each axis",
+       "Fast falls are not discarded as outliers"
       ]
      ]
     },
@@ -1284,8 +1320,127 @@
    "cat": "eng"
   },
   {
+   "id": "alarm-clock",
+   "cat": "eng",
+   "title": "Smart Touchscreen Alarm Clock",
+   "when": "Personal project · 2026",
+   "tags": [
+    "ESP32-S3",
+    "C++",
+    "LVGL",
+    "Embedded audio",
+    "OTA"
+   ],
+   "summary": "A standalone touchscreen alarm clock on an ESP32-S3 bar display, with scheduled alarms, a photo display, a music player and a phone configuration page, built to work fully offline.",
+   "stat": [
+    "v4.6",
+    "firmware, over-the-air updates"
+   ],
+   "facts": [
+    [
+     "Hardware",
+     "ESP32-S3, 640×172 touch LCD"
+    ],
+    [
+     "Firmware",
+     "C++, Arduino, LVGL 8"
+    ],
+    [
+     "Storage",
+     "Flash, SD card, RTC"
+    ]
+   ],
+   "blocks": [
+    {
+     "t": "text",
+     "h": "The brief",
+     "p": [
+      "A bedside clock that behaves like a phone's clock app but needs no phone. It had to keep time and ring alarms with no internet, stay completely dark overnight, and still be easy to set up and change from a phone."
+     ]
+    },
+    {
+     "t": "table",
+     "h": "Requirements and how they were met",
+     "head": [
+      "Requirement",
+      "Implementation"
+     ],
+     "rows": [
+      [
+       "Alarms: one-off, daily or chosen weekdays",
+       "Up to 6 alarms stored in flash, weekday bitmask, one-off alarms disable themselves after ringing"
+      ],
+      [
+       "Must not be slept through",
+       "Rings 5 min, rests 5 min, repeats up to 6 rounds, then stops; 9 min manual snooze"
+      ],
+      [
+       "Dark overnight",
+       "Screen fully black from 22:00 until an alarm or 09:00; a tap shows the time dimmed for 8 s"
+      ],
+      [
+       "Works offline",
+       "Real-time clock chip keeps time, alarms in flash, media on the SD card; NTP and UK daylight saving when online"
+      ],
+      [
+       "Easy to configure",
+       "Wi-Fi setup hotspot on first boot, then a phone page at timerclock.local for alarms, volume and media"
+      ],
+      [
+       "Maintainable after hand-over",
+       "Over-the-air firmware updates checked against a published release"
+      ]
+     ]
+    },
+    {
+     "t": "steps",
+     "h": "Firmware architecture",
+     "items": [
+      [
+       "Time",
+       "RTC, NTP, time zones"
+      ],
+      [
+       "Alarms",
+       "Schedule, snooze, persistence"
+      ],
+      [
+       "Audio",
+       "MP3 decode, codec volume"
+      ],
+      [
+       "Display",
+       "LVGL screens, JPEG photos"
+      ],
+      [
+       "Network",
+       "Setup hotspot, mDNS, phone page, OTA"
+      ]
+     ]
+    },
+    {
+     "t": "list",
+     "h": "Built-in test modes",
+     "items": [
+      "Serial commands to trigger any alarm, screen or sound on demand, so every state can be tested without waiting for the clock.",
+      "A speaker sweep from 200 Hz to 8 kHz and a microphone measurement of every ringtone, used to set ringtone levels that are loud enough without clipping.",
+      "Decode-speed, file-read and SD-card write checks, and a screen dump over serial that a PC script turns into an image."
+     ]
+    },
+    {
+     "t": "code",
+     "h": "Alarm scheduler",
+     "lang": "cpp",
+     "code": "int alarms_check_due(const struct tm &t)\n{\n  // one key per minute, so an alarm can never ring twice in the same minute\n  long key = ((long)t.tm_year * 366 + t.tm_yday) * 1440 + t.tm_hour * 60 + t.tm_min;\n  for (int i = 0; i < s_count; i++) {\n    const Alarm &a = s_alarms[i];\n    if (!a.enabled || a.hour != t.tm_hour || a.minute != t.tm_min) continue;\n    if (a.days && !(a.days & (1 << t.tm_wday))) continue;   // bit 0 = Sunday\n    if (s_last_key[i] == key) continue;\n    s_last_key[i] = key;\n    if (!a.days) {                      // one-off: switch it off now that it rang\n      s_alarms[i].enabled = 0;\n      save_alarms();                    // persisted to flash\n    }\n    return i;\n  }\n  return -1;\n}",
+     "note": "Checked once a minute. The per-minute key stops a double ring if the loop runs twice in the same minute, and one-off alarms switch themselves off and save to flash."
+    }
+   ],
+   "source": "Personal project · Waveshare ESP32-S3-Touch-LCD-3.49",
+   "num": "06"
+  },
+  {
    "id": "axle",
-   "num": "06",
+   "num": "07",
    "title": "Quad-bike Rear Axle",
    "when": "Year 2 group project · 2024",
    "tags": [
@@ -1402,7 +1557,7 @@
   },
   {
    "id": "ai-workflows",
-   "num": "07",
+   "num": "08",
    "title": "AI in Engineering Workflows",
    "when": "Magna Steyr · Graz, Austria · Jul–Aug 2025",
    "tags": [
@@ -1501,7 +1656,7 @@
   },
   {
    "id": "lug",
-   "num": "08",
+   "num": "09",
    "title": "Lifting Lug FEA",
    "when": "Year 3 individual coursework · 2025",
    "tags": [
@@ -1639,7 +1794,7 @@
   },
   {
    "id": "earlier",
-   "num": "09",
+   "num": "10",
    "title": "Earlier Work",
    "when": "2023–2024",
    "tags": [
@@ -1828,7 +1983,217 @@
     }
    ],
    "source": "University of Bristol · Smart Cities and Infrastructure · Dashboard data is simulated demonstration data",
-   "num": "10"
+   "num": "11"
+  },
+  {
+   "id": "hearthline",
+   "cat": "software",
+   "title": "Hearthline — Rental Property Monitoring",
+   "when": "Year 4 · Smart Cities and Infrastructure · 2026",
+   "tags": [
+    "React",
+    "TypeScript",
+    "Predictive maintenance",
+    "IoT",
+    "Buildings"
+   ],
+   "summary": "A monitoring and predictive maintenance platform for rental portfolios, using indoor sensors to flag damp, ventilation and heating faults before tenants report them.",
+   "img": "hl_dashboard.jpg",
+   "facts": [
+    [
+     "Built",
+     "Full working prototype"
+    ],
+    [
+     "Scale shown",
+     "150 homes, simulated"
+    ],
+    [
+     "Stack",
+     "React, TypeScript, Vite"
+    ]
+   ],
+   "blocks": [
+    {
+     "t": "text",
+     "h": "The idea",
+     "p": [
+      "Landlords usually hear about damp, mould and failing boilers from tenant complaints, after the damage is done. Hearthline puts temperature, humidity and air-quality sensors in each home, combines them with heating runtime and outdoor weather, and tells the portfolio manager which homes need attention and why."
+     ]
+    },
+    {
+     "t": "figs",
+     "wide": true,
+     "items": [
+      [
+       "hl_dashboard.jpg",
+       "Portfolio dashboard, with health trend, property status and maintenance spend"
+      ]
+     ]
+    },
+    {
+     "t": "list",
+     "h": "What it does",
+     "items": [
+      "Fault diagnosis that separates a building defect, such as poor ventilation or moisture, from heating deterioration and from insufficient heating by the occupant.",
+      "Every diagnosis shows its supporting evidence, its strength, what else could explain it and the inspection that would confirm it, so a result is an indication rather than a verdict.",
+      "Predictive maintenance that tracks boiler performance, ranks systems by failure risk and suggests inspection dates.",
+      "A return-on-investment calculator for the business case, and separate tenant and investor views."
+     ]
+    },
+    {
+     "t": "figs",
+     "items": [
+      [
+       "hl_diagnostics.jpg",
+       "Fault diagnosis with evidence for each property"
+      ],
+      [
+       "hl_maintenance.jpg",
+       "Boiler performance trend and failure-risk ranking"
+      ],
+      [
+       "hl_property.jpg",
+       "Single property with live readings and history"
+      ],
+      [
+       "hl_roi.jpg",
+       "ROI calculator with five-year payback"
+      ]
+     ]
+    }
+   ],
+   "source": "University of Bristol · Smart Cities and Infrastructure · All homes, readings and costs are simulated",
+   "num": "12"
+  },
+  {
+   "id": "kerbwise",
+   "cat": "software",
+   "title": "Kerbwise — Fleet Safety Intelligence",
+   "when": "Year 4 · Smart Cities and Infrastructure · 2026",
+   "tags": [
+    "React",
+    "TypeScript",
+    "Leaflet",
+    "Telematics",
+    "Data visualisation"
+   ],
+   "summary": "A safety platform for shared bike, e-scooter and moped fleets in Bristol that detects risky riding from vehicle sensors, maps danger hotspots and scores riders.",
+   "img": "kw_overview.jpg",
+   "facts": [
+    [
+     "Built",
+     "Full working prototype"
+    ],
+    [
+     "Fleet shown",
+     "180 vehicles, simulated"
+    ],
+    [
+     "Map",
+     "OpenStreetMap, Bristol"
+    ]
+   ],
+   "blocks": [
+    {
+     "t": "text",
+     "h": "The idea",
+     "p": [
+      "Micromobility operators have the motion data to see dangerous riding but rarely use it. Kerbwise turns vehicle telemetry into detected events such as harsh braking, swerving, speeding and pavement riding, and uses them to coach riders and show cities where junctions are dangerous."
+     ]
+    },
+    {
+     "t": "figs",
+     "wide": true,
+     "items": [
+      [
+       "kw_overview.jpg",
+       "Fleet overview with incident trend and comparisons by vehicle type and area"
+      ]
+     ]
+    },
+    {
+     "t": "list",
+     "h": "What it does",
+     "items": [
+      "Behaviour detection that labels each event with its detection method and confidence, from sensor-confirmed to uncertain.",
+      "A danger-hotspot map that ranks junctions by high-severity events.",
+      "Trip replay with an animated route, speed trace and incident timeline.",
+      "A published safety-score formula, a rider coaching view and privacy controls that keep riders pseudonymous."
+     ]
+    },
+    {
+     "t": "figs",
+     "items": [
+      [
+       "kw_behaviour.jpg",
+       "Detected events with the sensor trace behind each one"
+      ],
+      [
+       "kw_hotspots.jpg",
+       "Danger hotspots ranked by junction"
+      ],
+      [
+       "kw_replay.jpg",
+       "Trip replay with speed and incidents"
+      ],
+      [
+       "kw_scoring.jpg",
+       "Safety scoring with the formula shown"
+      ]
+     ]
+    }
+   ],
+   "source": "University of Bristol · Smart Cities and Infrastructure · Vehicles, trips and scores are simulated; street geometry is real",
+   "num": "13"
+  },
+  {
+   "id": "concept-dashboards",
+   "cat": "software",
+   "title": "Concept Dashboards — Home Health and Rider Safety",
+   "when": "Year 4 · Smart Cities and Infrastructure · 2026",
+   "tags": [
+    "HTML",
+    "JavaScript",
+    "Data visualisation",
+    "Rapid prototyping"
+   ],
+   "summary": "Two single-file concept dashboards built to test ideas quickly before choosing which to develop into full prototypes.",
+   "img": "hh_main.jpg",
+   "facts": [
+    [
+     "Format",
+     "Single HTML file each"
+    ],
+    [
+     "Purpose",
+     "Concept testing"
+    ]
+   ],
+   "blocks": [
+    {
+     "t": "text",
+     "h": "Why build concepts first",
+     "p": [
+      "These quick, self-contained dashboards tested two ideas on something working before any full build. The same ideas were then developed further as Hearthline and Kerbwise."
+     ]
+    },
+    {
+     "t": "figs",
+     "items": [
+      [
+       "hh_main.jpg",
+       "Home Health concept: homes ranked by damp and heating-failure risk"
+      ],
+      [
+       "rs_main.jpg",
+       "Rider Safety concept: danger spots on a schematic grid and trips needing review"
+      ]
+     ]
+    }
+   ],
+   "source": "University of Bristol · Smart Cities and Infrastructure · All data simulated",
+   "num": "14"
   },
   {
    "id": "m3almeen",
@@ -1919,7 +2284,7 @@
     }
    ],
    "source": "Personal project",
-   "num": "11"
+   "num": "15"
   },
   {
    "id": "digital-closet",
@@ -1989,7 +2354,7 @@
     }
    ],
    "source": "Personal project",
-   "num": "12"
+   "num": "16"
   }
  ],
  "experience": [
