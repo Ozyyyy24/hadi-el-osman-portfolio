@@ -1986,168 +1986,6 @@
    "num": "11"
   },
   {
-   "id": "hearthline",
-   "cat": "software",
-   "title": "Hearthline — Rental Property Monitoring",
-   "when": "Year 4 · Smart Cities and Infrastructure · 2026",
-   "tags": [
-    "React",
-    "TypeScript",
-    "Predictive maintenance",
-    "IoT",
-    "Buildings"
-   ],
-   "summary": "A monitoring and predictive maintenance platform for rental portfolios, using indoor sensors to flag damp, ventilation and heating faults before tenants report them.",
-   "img": "hl_dashboard.jpg",
-   "facts": [
-    [
-     "Built",
-     "Full working prototype"
-    ],
-    [
-     "Scale shown",
-     "150 homes, simulated"
-    ],
-    [
-     "Stack",
-     "React, TypeScript, Vite"
-    ]
-   ],
-   "blocks": [
-    {
-     "t": "text",
-     "h": "The idea",
-     "p": [
-      "Landlords usually hear about damp, mould and failing boilers from tenant complaints, after the damage is done. Hearthline puts temperature, humidity and air-quality sensors in each home, combines them with heating runtime and outdoor weather, and tells the portfolio manager which homes need attention and why."
-     ]
-    },
-    {
-     "t": "figs",
-     "wide": true,
-     "items": [
-      [
-       "hl_dashboard.jpg",
-       "Portfolio dashboard, with health trend, property status and maintenance spend"
-      ]
-     ]
-    },
-    {
-     "t": "list",
-     "h": "What it does",
-     "items": [
-      "Fault diagnosis that separates a building defect, such as poor ventilation or moisture, from heating deterioration and from insufficient heating by the occupant.",
-      "Every diagnosis shows its supporting evidence, its strength, what else could explain it and the inspection that would confirm it, so a result is an indication rather than a verdict.",
-      "Predictive maintenance that tracks boiler performance, ranks systems by failure risk and suggests inspection dates.",
-      "A return-on-investment calculator for the business case, and separate tenant and investor views."
-     ]
-    },
-    {
-     "t": "figs",
-     "items": [
-      [
-       "hl_diagnostics.jpg",
-       "Fault diagnosis with evidence for each property"
-      ],
-      [
-       "hl_maintenance.jpg",
-       "Boiler performance trend and failure-risk ranking"
-      ],
-      [
-       "hl_property.jpg",
-       "Single property with live readings and history"
-      ],
-      [
-       "hl_roi.jpg",
-       "ROI calculator with five-year payback"
-      ]
-     ]
-    }
-   ],
-   "source": "University of Bristol · Smart Cities and Infrastructure · All homes, readings and costs are simulated",
-   "num": "12"
-  },
-  {
-   "id": "kerbwise",
-   "cat": "software",
-   "title": "Kerbwise — Fleet Safety Intelligence",
-   "when": "Year 4 · Smart Cities and Infrastructure · 2026",
-   "tags": [
-    "React",
-    "TypeScript",
-    "Leaflet",
-    "Telematics",
-    "Data visualisation"
-   ],
-   "summary": "A safety platform for shared bike, e-scooter and moped fleets in Bristol that detects risky riding from vehicle sensors, maps danger hotspots and scores riders.",
-   "img": "kw_overview.jpg",
-   "facts": [
-    [
-     "Built",
-     "Full working prototype"
-    ],
-    [
-     "Fleet shown",
-     "180 vehicles, simulated"
-    ],
-    [
-     "Map",
-     "OpenStreetMap, Bristol"
-    ]
-   ],
-   "blocks": [
-    {
-     "t": "text",
-     "h": "The idea",
-     "p": [
-      "Micromobility operators have the motion data to see dangerous riding but rarely use it. Kerbwise turns vehicle telemetry into detected events such as harsh braking, swerving, speeding and pavement riding, and uses them to coach riders and show cities where junctions are dangerous."
-     ]
-    },
-    {
-     "t": "figs",
-     "wide": true,
-     "items": [
-      [
-       "kw_overview.jpg",
-       "Fleet overview with incident trend and comparisons by vehicle type and area"
-      ]
-     ]
-    },
-    {
-     "t": "list",
-     "h": "What it does",
-     "items": [
-      "Behaviour detection that labels each event with its detection method and confidence, from sensor-confirmed to uncertain.",
-      "A danger-hotspot map that ranks junctions by high-severity events.",
-      "Trip replay with an animated route, speed trace and incident timeline.",
-      "A published safety-score formula, a rider coaching view and privacy controls that keep riders pseudonymous."
-     ]
-    },
-    {
-     "t": "figs",
-     "items": [
-      [
-       "kw_behaviour.jpg",
-       "Detected events with the sensor trace behind each one"
-      ],
-      [
-       "kw_hotspots.jpg",
-       "Danger hotspots ranked by junction"
-      ],
-      [
-       "kw_replay.jpg",
-       "Trip replay with speed and incidents"
-      ],
-      [
-       "kw_scoring.jpg",
-       "Safety scoring with the formula shown"
-      ]
-     ]
-    }
-   ],
-   "source": "University of Bristol · Smart Cities and Infrastructure · Vehicles, trips and scores are simulated; street geometry is real",
-   "num": "13"
-  },
-  {
    "id": "concept-dashboards",
    "cat": "software",
    "title": "Concept Dashboards — Home Health and Rider Safety",
@@ -2175,7 +2013,7 @@
      "t": "text",
      "h": "Why build concepts first",
      "p": [
-      "These quick, self-contained dashboards tested two ideas on something working before any full build. The same ideas were then developed further as Hearthline and Kerbwise."
+      "These quick, self-contained dashboards tested two ideas on something working before committing to a full build."
      ]
     },
     {
@@ -2193,7 +2031,7 @@
     }
    ],
    "source": "University of Bristol · Smart Cities and Infrastructure · All data simulated",
-   "num": "14"
+   "num": "12"
   },
   {
    "id": "m3almeen",
@@ -2284,7 +2122,7 @@
     }
    ],
    "source": "Personal project",
-   "num": "15"
+   "num": "13"
   },
   {
    "id": "digital-closet",
@@ -2354,7 +2192,7 @@
     }
    ],
    "source": "Personal project",
-   "num": "16"
+   "num": "14"
   }
  ],
  "experience": [
