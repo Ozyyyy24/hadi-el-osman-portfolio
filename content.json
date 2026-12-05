@@ -1,0 +1,2095 @@
+{
+ "person": {
+  "name": "Hadi El Osman",
+  "title": "MEng Mechanical Engineering, University of Bristol",
+  "standing": "Expected First Class · Graduating 2027",
+  "intro": "I am a final-year mechanical engineer interested in using digital technology to solve practical engineering problems in buildings, vehicles and industrial systems. These projects set out the brief, what I did, how I did it and what came out of it.",
+  "location": "Bristol, UK",
+  "email": "Hadielosman@hotmail.com",
+  "phone": "+44 7308 732257",
+  "linkedin": "https://www.linkedin.com/in/hadi-el-osman-8942a7293"
+ },
+ "projects": [
+  {
+   "id": "production-line",
+   "title": "Production Line Simulation",
+   "when": "Year 4 group coursework · 2026",
+   "tags": [
+    "Simio",
+    "SimPy",
+    "Discrete-event simulation",
+    "Bottleneck analysis"
+   ],
+   "summary": "Modelling an aluminium gravity die-casting and machining line to find its bottleneck and raise weekly output.",
+   "stat": [
+    "2,280 → 3,650",
+    "good parts a week after moving the bottleneck"
+   ],
+   "facts": [
+    [
+     "My role",
+     "Team lead"
+    ],
+    [
+     "Tools",
+     "Simio, SimPy"
+    ],
+    [
+     "Module",
+     "Product and Production Systems"
+    ]
+   ],
+   "blocks": [
+    {
+     "t": "text",
+     "h": "The brief",
+     "p": [
+      "The line casts and machines aluminium parts through four casting cells, X-ray inspection, batch ovens holding 231 parts, eight CNC machines and 14 coordinate measuring machines (CMMs). The team had to find what limits weekly output, test how to raise it, and back every number with a model that could be checked."
+     ]
+    },
+    {
+     "t": "figs",
+     "wide": true,
+     "items": [
+      [
+       "system_map.jpg",
+       "System map with cycle times, machine counts and scrap and rework routes used in both models"
+      ]
+     ]
+    },
+    {
+     "t": "list",
+     "h": "My role as team lead",
+     "items": [
+      "Led the team and organised the work, setting up the team's Teams chat and shared files.",
+      "Built the discrete-event simulation of the full line in Simio, with shift calendars, breakdowns (MTBF and MTTR per machine), oven batching and rework routing.",
+      "Rebuilt the model independently in SimPy (Python) and ran both with the same settings, so the two tools could check each other."
+     ]
+    },
+    {
+     "t": "figs",
+     "wide": true,
+     "items": [
+      [
+       "simio_base_screenshot_annotated.jpg",
+       "The Simio model, from casting cells to good parts and scrap"
+      ]
+     ]
+    },
+    {
+     "t": "table",
+     "h": "Two independent models, one answer",
+     "head": [
+      "Per week",
+      "Hand calculation",
+      "Simio",
+      "SimPy"
+     ],
+     "rows": [
+      [
+       "Castings released",
+       "3,685",
+       "3,685",
+       "3,685"
+      ],
+      [
+       "Through X-ray",
+       "2,340",
+       "2,339.7",
+       "2,339.7"
+      ],
+      [
+       "Sent to rework",
+       "244",
+       "244.4 ± 1.9",
+       "244.3 ± 1.6"
+      ],
+      [
+       "Scrapped",
+       "61",
+       "60.7 ± 0.8",
+       "60.7 ± 0.8"
+      ],
+      [
+       "Good parts",
+       "2,279",
+       "2,276.2 ± 0.8",
+       "2,276.2 ± 0.8"
+      ],
+      [
+       "X-ray queue growth",
+       "1,345",
+       "1,345.3",
+       "1,345.3"
+      ],
+      [
+       "Rework utilisation (%)",
+       "34.65",
+       "34.65",
+       "34.64"
+      ],
+      [
+       "CMM utilisation (%)",
+       "–",
+       "54.06",
+       "54.07"
+      ]
+     ],
+     "note": "Mean of 30 replications with 95% half-widths, 16-week runs after a 3-week warm-up. The two models agree to within the confidence interval on every output. Casting-cell utilisation differs (SimPy 65.9%, Simio 71.3%) only because the two tools count held time differently, and output is unaffected."
+    },
+    {
+     "t": "chart",
+     "h": "Where the line is constrained",
+     "type": "bar",
+     "horizontal": true,
+     "labels": [
+      "X-ray",
+      "Casting cells",
+      "CMM",
+      "Washing",
+      "CNC",
+      "Rework"
+     ],
+     "datasets": [
+      {
+       "label": "Utilisation (%)",
+       "data": [
+        100.0,
+        65.85,
+        54.07,
+        48.65,
+        35.11,
+        34.64
+       ],
+       "hi": 0
+      }
+     ],
+     "x": "Utilisation (%) — SimPy, mean of 30 replications",
+     "max": 100,
+     "note": "The X-ray runs at 100% while its queue grows by about 1,345 castings a week, so every upstream improvement is wasted until X-ray capacity rises."
+    },
+    {
+     "t": "chart",
+     "h": "Replication spread",
+     "type": "scatter",
+     "datasets": [
+      {
+       "label": "Good parts per week, each replication",
+       "data": [
+        [
+         1,
+         2278.8
+        ],
+        [
+         2,
+         2280.2
+        ],
+        [
+         3,
+         2271.4
+        ],
+        [
+         4,
+         2276.6
+        ],
+        [
+         5,
+         2276.8
+        ],
+        [
+         6,
+         2275.9
+        ],
+        [
+         7,
+         2277.8
+        ],
+        [
+         8,
+         2281.0
+        ],
+        [
+         9,
+         2277.3
+        ],
+        [
+         10,
+         2278.7
+        ],
+        [
+         11,
+         2275.2
+        ],
+        [
+         12,
+         2277.4
+        ],
+        [
+         13,
+         2273.4
+        ],
+        [
+         14,
+         2274.5
+        ],
+        [
+         15,
+         2278.6
+        ],
+        [
+         16,
+         2274.8
+        ],
+        [
+         17,
+         2275.2
+        ],
+        [
+         18,
+         2277.3
+        ],
+        [
+         19,
+         2275.6
+        ],
+        [
+         20,
+         2275.8
+        ],
+        [
+         21,
+         2273.5
+        ],
+        [
+         22,
+         2276.9
+        ],
+        [
+         23,
+         2276.2
+        ],
+        [
+         24,
+         2273.0
+        ],
+        [
+         25,
+         2276.5
+        ],
+        [
+         26,
+         2276.2
+        ],
+        [
+         27,
+         2274.8
+        ],
+        [
+         28,
+         2276.5
+        ],
+        [
+         29,
+         2274.8
+        ],
+        [
+         30,
+         2275.8
+        ]
+       ]
+      }
+     ],
+     "x": "Replication",
+     "y": "Good parts per week",
+     "note": "Thirty replications with independent random-number streams per machine sit within ±5 parts of the mean, so the result is not an artefact of one random seed."
+    },
+    {
+     "t": "calc",
+     "h": "Try it — X-ray hours against output",
+     "note": "Uses the same throughput relation as the report figure, with the X-ray cycle time of 115.4 s and first-pass yield of 97.4%. The target is 3,590 good parts a week, and the CMMs cap the line at about 4,070."
+    },
+    {
+     "t": "code",
+     "h": "The relation behind the calculator",
+     "lang": "python",
+     "code": "CT, Y = 115.4, 0.974          # X-ray cycle time (s), first-pass good yield\n\ndef good_parts_per_week(hours, availability):\n    \"\"\"X-ray is the constraint, so weekly good output is set by\n    how many castings it can inspect in its open hours.\"\"\"\n    return hours * 3600 / CT * availability * Y\n\ngood_parts_per_week(75, 1.0)   # 2 x 7.5 h shifts, 5 days  -> ~2,279\ngood_parts_per_week(120, 1.0)  # 24 h x 5 days             -> ~3,647"
+    },
+    {
+     "t": "code",
+     "h": "SimPy model excerpt — casting cells and machines",
+     "lang": "python",
+     "code": "def cell(i):\n    \"\"\"A casting cell: always has a casting to pour;\n    blocked while the X-ray buffer is full.\"\"\"\n    c, start = cal[\"cell\"][i], cell_start[i]\n    sample = ct_sampler(\"ct_cell\", i, STATIONS[\"cell\"][1])\n    fate = [Stream(s, i, rep) for s in\n            (\"defect\", \"detect\", \"repair\", \"scrap_cnc\", \"scrap_cmm\")]\n    while True:\n        yield tokens.get(1)                  # wait for a released casting order\n        t0 = start.next_start(env.now)\n        if t0 > env.now:\n            yield env.timeout(t0 - env.now)  # wait for the shift to start\n        work = sample()\n        yield env.timeout(c.finish(env.now, work) - env.now)\n        # the casting's whole fate is drawn here, from this cell's own\n        # streams, so casting k of cell i is the same casting in every\n        # scenario (common random numbers)\n        part = [0.0,\n                fate[0].u() < P_DEFECT,      # defective\n                fate[1].u() < P_DETECT,      # detected by the X-ray\n                fate[2].u() < cfg.p_repair,  # repairable at rework\n                fate[3].u() < P_SCRAP_CNC,   # scrapped at CNC\n                fate[4].u() < P_SCRAP_CMM]   # scrapped at CMM\n        while q[\"xray\"].full():\n            yield q[\"xray\"].wait_space()     # blocking, not infinite buffers\n        part[0] = env.now\n        q[\"xray\"].put(part)\n\n\ndef server(name, i, mean, after):\n    \"\"\"Machine i of a station. It takes a job only when it is\n    on shift and not broken down.\"\"\"\n    c, f, queue = cal[name][i], fin[name][i], q[name]\n    sample = ct_sampler(\"ct_\" + name, i, mean)\n    while True:\n        t0 = c.next_start(env.now)\n        if t0 > env.now:\n            yield env.timeout(t0 - env.now)\n        job = yield queue.get()\n        if c.next_start(env.now) > env.now:  # went off shift / broke down\n            queue.put(job, front=True)       # hand the job to another machine\n            continue\n        work = sample()\n        yield env.timeout(f.finish(env.now, work) - env.now)\n        after(job)",
+     "note": "Each casting's fate is drawn from its own cell's random streams (common random numbers), so scenarios differ only in the change being tested. Full model 529 lines."
+    },
+    {
+     "t": "stats",
+     "h": "Results",
+     "items": [
+      [
+       "X-ray",
+       "identified as the bottleneck in both models"
+      ],
+      [
+       "≈2,280",
+       "good parts a week at baseline"
+      ],
+      [
+       "≈3,650",
+       "good parts a week with X-ray running 24 h on weekdays"
+      ]
+     ]
+    },
+    {
+     "t": "text",
+     "h": "Energy",
+     "p": [
+      "The team also scheduled oven start times with a mixed-integer linear programme, which removed peak-tariff oven energy and cut oven energy cost from 44.1p to 37.7p per good part."
+     ]
+    }
+   ],
+   "source": "University of Bristol · Product and Production Systems · Group coursework, Scenario 2",
+   "num": "01",
+   "cat": "eng"
+  },
+  {
+   "id": "digital-twin",
+   "title": "IoT Digital Twin of a University Laboratory",
+   "when": "MEng individual project · 2026–2027",
+   "tags": [
+    "IoT sensors",
+    "ESP32",
+    "Data validation",
+    "Revit",
+    "Least squares"
+   ],
+   "summary": "A sensor-driven digital twin of the Design Factory laboratory, starting with a check that the sensor kits agree with each other before any of their data is trusted.",
+   "stat": [
+    "r ≥ 0.998",
+    "temperature agreement between three kits over 5 days"
+   ],
+   "facts": [
+    [
+     "Supervisor",
+     "Dr J. Gopsill"
+    ],
+    [
+     "Status",
+     "In progress"
+    ],
+    [
+     "Data",
+     "7,038 aligned minutes"
+    ],
+    [
+     "Hardware",
+     "ESP32-S3, PMS5003, DHT11"
+    ]
+   ],
+   "blocks": [
+    {
+     "t": "text",
+     "h": "The aim",
+     "p": [
+      "The project builds a digital twin of the Design Factory laboratory at the University of Bristol from its Revit model and live environmental sensors, with my own flat as a pilot. The twin is meant to show how conditions vary across the room and to test better ventilation and equipment layouts.",
+      "Before any sensor is placed, the kits have to be shown to agree. A difference between two locations is only meaningful if it is larger than the difference between two sensors in the same place."
+     ]
+    },
+    {
+     "t": "figs",
+     "items": [
+      [
+       "twin_wiring.jpg",
+       "Sensor node wiring, ESP32-S3 with a PMS5003 particulate sensor and DHT11, as built"
+      ],
+      [
+       "twin_pm25.jpg",
+       "PM2.5 from three kits during cooking and after a door was opened, showing they respond together"
+      ]
+     ]
+    },
+    {
+     "t": "text",
+     "h": "Co-location test",
+     "p": [
+      "I ran three sensor kits side by side from 8 to 13 October 2026, logging temperature, humidity, pressure, eCO2, TVOC, particulates, noise and light every minute. I aligned the three records on a common clock and compared each kit with the mean of all three using Bland–Altman limits of agreement."
+     ]
+    },
+    {
+     "t": "chart",
+     "h": "Temperature, three kits side by side",
+     "type": "series",
+     "src": "mp2_series.json",
+     "var": "T",
+     "y": "Temperature (°C)",
+     "note": "30-minute means of the aligned 1-minute data. The three traces are almost indistinguishable."
+    },
+    {
+     "t": "chart",
+     "h": "Relative humidity, three kits side by side",
+     "type": "series",
+     "src": "mp2_series.json",
+     "var": "RH",
+     "y": "Relative humidity (%)",
+     "note": "Humidity tracks well but one kit (SC2EB2) reads about 1.1 %RH low, a fixed offset that can be corrected."
+    },
+    {
+     "t": "table",
+     "h": "Agreement of each kit with the mean of all three",
+     "head": [
+      "Variable",
+      "Kit",
+      "Offset",
+      "95% limits of agreement",
+      "r"
+     ],
+     "rows": [
+      [
+       "T (°C)",
+       "SC8007",
+       "-0.03",
+       "-0.15 to 0.08",
+       "0.999"
+      ],
+      [
+       "T (°C)",
+       "SC2EB2",
+       "+0.06",
+       "-0.06 to 0.18",
+       "0.999"
+      ],
+      [
+       "T (°C)",
+       "SC7FF2",
+       "-0.03",
+       "-0.08 to 0.03",
+       "1.000"
+      ],
+      [
+       "RH (%RH)",
+       "SC8007",
+       "+0.51",
+       "0.17 to 0.86",
+       "0.999"
+      ],
+      [
+       "RH (%RH)",
+       "SC2EB2",
+       "-1.08",
+       "-1.59 to -0.57",
+       "0.999"
+      ],
+      [
+       "RH (%RH)",
+       "SC7FF2",
+       "+0.56",
+       "0.24 to 0.88",
+       "1.000"
+      ],
+      [
+       "P (kPa)",
+       "SC8007",
+       "-0.02",
+       "-0.06 to 0.02",
+       "0.998"
+      ],
+      [
+       "P (kPa)",
+       "SC2EB2",
+       "+0.00",
+       "-0.02 to 0.03",
+       "0.999"
+      ],
+      [
+       "P (kPa)",
+       "SC7FF2",
+       "+0.01",
+       "-0.01 to 0.04",
+       "0.999"
+      ],
+      [
+       "eCO2 (ppm)",
+       "SC8007",
+       "+14.1",
+       "-225.4 to 253.6",
+       "0.960"
+      ],
+      [
+       "eCO2 (ppm)",
+       "SC2EB2",
+       "-1.0",
+       "-342.5 to 340.4",
+       "0.933"
+      ],
+      [
+       "eCO2 (ppm)",
+       "SC7FF2",
+       "-13.1",
+       "-458.1 to 432.0",
+       "0.807"
+      ],
+      [
+       "TVOC (ppb)",
+       "SC8007",
+       "-2.2",
+       "-69.4 to 65.0",
+       "0.913"
+      ],
+      [
+       "TVOC (ppb)",
+       "SC2EB2",
+       "+5.0",
+       "-115.4 to 125.4",
+       "0.851"
+      ],
+      [
+       "TVOC (ppb)",
+       "SC7FF2",
+       "-2.8",
+       "-158.7 to 153.1",
+       "0.715"
+      ],
+      [
+       "PM2.5 (µg/m³)",
+       "SC8007",
+       "+0.10",
+       "-1.95 to 2.16",
+       "1.000"
+      ],
+      [
+       "PM2.5 (µg/m³)",
+       "SC2EB2",
+       "+0.55",
+       "-2.78 to 3.89",
+       "0.999"
+      ],
+      [
+       "PM2.5 (µg/m³)",
+       "SC7FF2",
+       "-0.66",
+       "-3.05 to 1.74",
+       "1.000"
+      ]
+     ],
+     "note": "Temperature, humidity and pressure agree closely, with small fixed offsets. The eCO2 and TVOC limits span hundreds of ppm and tens of ppb, a far wider spread than the other channels."
+    },
+    {
+     "t": "text",
+     "h": "Next steps",
+     "p": [
+      "Offsets for each kit were fixed from this test on 13 October 2026. The next stage links the sensor data to the Revit model of the laboratory."
+     ]
+    },
+    {
+     "t": "text",
+     "h": "Pilot geometry, my flat",
+     "p": [
+      "To test the workflow from survey to model, I measured my own flat by tape and turned the measurements into a Revit model. Taped wall lengths rarely close into a perfect loop, so I wrote a closure check that adjusts the plan angles by least squares until each room closes, and flags any measurement that cannot be reconciled."
+     ]
+    },
+    {
+     "t": "figs",
+     "items": [
+      [
+       "twin_closure.jpg",
+       "Closure check on the taped measurements (0 failures, 6 warnings)"
+      ],
+      [
+       "twin_plan.jpg",
+       "Final dimensioned plan, taped walls in green"
+      ],
+      [
+       "twin_revit.jpg",
+       "Revit model built from the checked plan"
+      ]
+     ]
+    },
+    {
+     "t": "code",
+     "h": "Room closure by least squares",
+     "lang": "python",
+     "code": "def fit_angles(name, walls, nums, rows, rep):\n    \"\"\"Least-squares fit of the plan angles to the taped lengths (and any\n    diagonals) so the room closes. Lengths may move a little (LEN_SIGMA),\n    plan angles more (their sigma).\"\"\"\n    ...\n    def resid(x):\n        L, t = unpack(x)\n        corners, end = walk(L, t)\n        r = list((L - L0) / LEN_SIGMA) + list((t[free] - t0[free]) / sig)\n        r += [(math.dist(corners[a], corners[b]) - m) / DIAG_SIGMA\n              for a, b, m in diags]                       # taped diagonals\n        r += [end[0] / 0.01, end[1] / 0.01,               # loop must close\n              (t.sum() - 360) / 1e-4]                     # turns sum to 360\n        return np.array(r)\n\n    x = np.concatenate([L0, t0[free]])\n    for _ in range(30):                                   # Gauss-Newton\n        r = resid(x)\n        J = np.empty((len(r), len(x)))\n        for k in range(len(x)):\n            dx = np.zeros(len(x)); dx[k] = 1e-4\n            J[:, k] = (resid(x + dx) - r) / 1e-4          # numerical Jacobian\n        step = np.linalg.lstsq(J, -r, rcond=None)[0]\n        x = x + step\n        if np.abs(step).max() < 1e-6:\n            break"
+    }
+   ],
+   "source": "University of Bristol · MEng individual project · Work in progress",
+   "num": "02",
+   "cat": "eng"
+  },
+  {
+   "id": "tpms",
+   "num": "03",
+   "title": "TPMS Bone Scaffold Optimisation",
+   "when": "Year 3 group project · 2025–2026",
+   "tags": [
+    "NSGA-II",
+    "Bayesian Ridge",
+    "Python",
+    "Experimental validation"
+   ],
+   "summary": "Finding 3D-printed PLA scaffold geometries that balance porosity for bone growth against compressive strength.",
+   "img": "diamond_lattice.png",
+   "facts": [
+    [
+     "Team",
+     "6 students"
+    ],
+    [
+     "Result",
+     "Highest mark in cohort"
+    ],
+    [
+     "Unit mark",
+     "83"
+    ],
+    [
+     "My role",
+     "Optimisation lead"
+    ]
+   ],
+   "blocks": [
+    {
+     "t": "text",
+     "h": "The problem",
+     "p": [
+      "A bone scaffold must be porous enough for cells and blood vessels to grow through it, yet strong enough to survive loading. More porosity means less strength. Triply Periodic Minimal Surface (TPMS) lattices give a smooth, fully connected structure, and two variables control them, wall thickness (WT) and unit cell size (UCS).",
+      "The team selected Diamond and Gyroid lattices, printed and compression-tested them, and fitted regression models to the results. The optimisation had to find which WT and UCS give the best trade-off."
+     ]
+    },
+    {
+     "t": "list",
+     "h": "My role as optimisation lead",
+     "items": [
+      "Implemented NSGA-II multi-objective optimisation in Python (pymoo) on the team's regression models.",
+      "Chose NSGA-II over a weighted desirability score so that no weights had to be fixed in advance, because the strength and porosity balance is a clinical decision.",
+      "Selected a single design per geometry with the knee-point (utopia-line) method.",
+      "Built a second, independent Bayesian Ridge model to check the result and give 95% confidence intervals."
+     ]
+    },
+    {
+     "t": "steps",
+     "h": "Workflow",
+     "items": [
+      [
+       "Select",
+       "TPMS down-selection (AHP)"
+      ],
+      [
+       "Print and test",
+       "PLA scaffolds in compression"
+      ],
+      [
+       "Model",
+       "DoE regression surfaces"
+      ],
+      [
+       "Optimise",
+       "NSGA-II Pareto fronts"
+      ],
+      [
+       "Choose",
+       "Knee-point design"
+      ],
+      [
+       "Check",
+       "Bayesian Ridge with 95% CI"
+      ]
+     ]
+    },
+    {
+     "t": "table",
+     "h": "Optimisation set-up",
+     "head": [
+      "Setting",
+      "Value"
+     ],
+     "rows": [
+      [
+       "Objectives",
+       "Maximise porosity and strength"
+      ],
+      [
+       "Variables",
+       "WT, UCS"
+      ],
+      [
+       "Population × generations",
+       "100 × 200"
+      ],
+      [
+       "Crossover / mutation",
+       "SBX (η 15) / PM (η 20)"
+      ],
+      [
+       "Independent seeds",
+       "10, fronts merged"
+      ],
+      [
+       "Convergence check",
+       "Hypervolume, 10 vs 30 seeds"
+      ]
+     ],
+     "note": "Ten seeds gave fronts within 0.1% (Gyroid) and 0.05% (Diamond) hypervolume of thirty seeds, so ten were enough."
+    },
+    {
+     "t": "chart",
+     "h": "Diamond Pareto front from the surrogate",
+     "type": "pareto",
+     "src": "tpms.json",
+     "geo": "Diamond",
+     "note": "Recomputed from the Design-Expert surrogate equations used in the optimisation, with the 60 measured DoE specimens behind it. The knee sits at 59.4% porosity and 8.50 MPa, matching the report."
+    },
+    {
+     "t": "tpmscalc",
+     "h": "Try it — the Diamond surrogate model",
+     "note": "Porosity = 34.674 + 8.758·UCS − 46.457·WT and Strength = 26.512 − 14.574·UCS + 65.942·WT − 4.514·UCS·WT + 1.462·UCS² − 18.104·WT², fitted in Design-Expert to the team's 60 compression tests."
+    },
+    {
+     "t": "code",
+     "h": "NSGA-II set-up in pymoo",
+     "lang": "python",
+     "code": "class ScaffoldProblem(ElementwiseProblem):\n    def __init__(self):\n        super().__init__(n_var=2, n_obj=2, n_ieq_constr=4,\n                         xl=np.array([WT_LO, UCS_LO]),\n                         xu=np.array([WT_HI, UCS_HI]))\n\n    def _evaluate(self, x, out, *args, **kwargs):\n        wt_val, ucs_val = x[0], x[1]\n        p = porosity_de(ucs_val, wt_val)[0]\n        s = strength_de(ucs_val, wt_val)[0]\n        out['F'] = [-p, -s]                      # maximise both\n        out['G'] = [POR_LO - p, p - POR_HI,      # clinical porosity window\n                    STR_LO - s, s - STR_HI]      # clinical strength window\n\nfor seed in SEEDS:                               # 10 independent seeds\n    algo = NSGA2(pop_size=POP, sampling=FloatRandomSampling(),\n                 crossover=SBX(prob=0.9, eta=ETA_C), mutation=PM(eta=ETA_M),\n                 eliminate_duplicates=True)\n    res = pymoo_minimize(problem, algo, get_termination('n_gen', NGEN),\n                         seed=seed, verbose=False)\n    all_X.append(res.X); all_F.append(-res.F)\n\nmerged_F = np.vstack(all_F)\nnd_idx = NonDominatedSorting().do(-merged_F)[0]   # merged Pareto front"
+    },
+    {
+     "t": "stats",
+     "h": "Pareto fronts found",
+     "items": [
+      [
+       "50.0–68.4%",
+       "Diamond porosity range, with strength falling from 11.21 to 4.35 MPa"
+      ],
+      [
+       "50.0–72.2%",
+       "Gyroid porosity range, with strength falling from 9.15 to 2.07 MPa"
+      ]
+     ],
+     "note": "Both fronts sit inside the target ranges for cancellous bone. Diamond holds more strength at the same porosity."
+    },
+    {
+     "t": "figs",
+     "items": [
+      [
+       "diamond_lattice.png",
+       "Diamond lattice"
+      ],
+      [
+       "gyroid_lattice.png",
+       "Gyroid lattice"
+      ]
+     ]
+    },
+    {
+     "t": "text",
+     "h": "Choosing one design",
+     "p": [
+      "A Pareto front is a set of equally valid trade-offs. To print and test one design per geometry, I picked the knee point, the solution furthest from the straight line between the two extremes, where extra strength starts to cost a lot of porosity.",
+      "Both knee points came out at a wall thickness of about 0.60 mm and a unit cell size of 6.0 mm. The team printed both designs at those settings and compression-tested them, so each prediction could be compared with a measured value."
+     ]
+    },
+    {
+     "t": "code",
+     "h": "Knee-point selection",
+     "lang": "python",
+     "code": "def knee_index(df):\n    \"\"\"Point furthest from the line joining the two ends of the\n    normalised Pareto front (utopia-line method).\"\"\"\n    pts = df[['porosity', 'strength']].values.copy()\n    rng = pts.max(0) - pts.min(0); rng[rng == 0] = 1.0\n    norm = (pts - pts.min(0)) / rng\n    A, B = norm[0], norm[-1]; AB = B - A; d = np.linalg.norm(AB)\n    return int(np.argmax(np.abs(np.cross(AB, A - norm)) / d))"
+    },
+    {
+     "t": "figs",
+     "items": [
+      [
+       "knee_diamond.png",
+       "Diamond knee at 59.4% porosity, 8.50 MPa"
+      ],
+      [
+       "knee_gyroid.png",
+       "Gyroid knee at 65.4% porosity, 4.99 MPa"
+      ],
+      [
+       "gyroid_microscope.jpg",
+       "Microscope image of a printed Gyroid scaffold, used to check print quality against the designed geometry"
+      ]
+     ]
+    },
+    {
+     "t": "table",
+     "h": "Independent check with Bayesian Ridge",
+     "head": [
+      "Knee point",
+      "DoE model",
+      "Bayesian Ridge (95% CI)",
+      "Measured"
+     ],
+     "rows": [
+      [
+       "Diamond porosity (%)",
+       "59.35",
+       "58.92 ± 7.30",
+       "58"
+      ],
+      [
+       "Diamond strength (MPa)",
+       "8.50",
+       "8.45 ± 2.31",
+       "7.73"
+      ],
+      [
+       "Gyroid porosity (%)",
+       "65.44",
+       "65.43 ± 4.93",
+       "57"
+      ],
+      [
+       "Gyroid strength (MPa)",
+       "4.99",
+       "5.10 ± 1.46",
+       "4.78"
+      ]
+     ],
+     "note": "Neural network and Gaussian-process models were tried and rejected. A six-term quadratic was kept and validated with GroupKFold cross-validation, and a cubic fit was rejected because it overfitted. Three of the four measured values fell inside the Bayesian 95% confidence intervals."
+    },
+    {
+     "t": "chart",
+     "h": "Prediction against measurement",
+     "type": "ci",
+     "labels": [
+      "Diamond porosity (%)",
+      "Gyroid porosity (%)",
+      "Diamond strength (MPa)",
+      "Gyroid strength (MPa)"
+     ],
+     "groups": [
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       3
+      ]
+     ],
+     "ci": [
+      [
+       58.92,
+       7.3
+      ],
+      [
+       65.43,
+       4.93
+      ],
+      [
+       8.45,
+       2.31
+      ],
+      [
+       5.1,
+       1.46
+      ]
+     ],
+     "doe": [
+      59.35,
+      65.44,
+      8.5,
+      4.99
+     ],
+     "meas": [
+      58,
+      57,
+      7.73,
+      4.78
+     ],
+     "note": "Bars show the Bayesian Ridge 95% confidence interval, with the DoE prediction and the measured value marked. Only Gyroid porosity falls outside its interval."
+    },
+    {
+     "t": "text",
+     "h": "What I learned",
+     "p": [
+      "The Gyroid porosity miss (14.7%) points to the limits of the experimental design. A face-centred design is not rotatable, so predictions are least reliable at the edges, where both knee points fell. Next time I would test Bayesian optimisation to place new experiments where the model is most uncertain."
+     ]
+    }
+   ],
+   "source": "University of Bristol · Group G2045 · Supervisor Dr F Liu",
+   "cat": "eng"
+  },
+  {
+   "id": "sensing",
+   "num": "04",
+   "title": "Wireless Monitoring and Radar Sensing",
+   "when": "CHOLA Instruments · Singapore · Aug–Sep 2026",
+   "tags": [
+    "BLE",
+    "ESP32",
+    "MQTT",
+    "Python dashboard",
+    "mmWave radar"
+   ],
+   "summary": "A wireless pressure-monitoring system taken from sensor to screen, and fall detection added to radar visualisation software.",
+   "img": "sensing_flow.svg",
+   "facts": [
+    [
+     "Role",
+     "Systems Engineer"
+    ],
+    [
+     "Built with",
+     "Python, BLE, MQTT"
+    ]
+   ],
+   "blocks": [
+    {
+     "t": "figs",
+     "wide": true,
+     "items": [
+      [
+       "sensing_flow.svg",
+       "Data path from sensor node to dashboard"
+      ]
+     ]
+    },
+    {
+     "t": "text",
+     "h": "Skin-pressure monitoring prototype",
+     "p": [
+      "The system measures pressure on the skin and raises an alert when it passes a set level. I built the full chain, from an InPlay IN100 BLE sensor node to an ESP32-S3 gateway and on to a Python dashboard.",
+      "The ESP32-S3 runs as a Wi-Fi access point and hosts the MQTT broker itself, so the dashboard joins its network directly, rather than relying on a separate BLE-to-MQTT bridge."
+     ]
+    },
+    {
+     "t": "table",
+     "h": "Design decisions",
+     "head": [
+      "Decision",
+      "Chosen",
+      "Alternative"
+     ],
+     "rows": [
+      [
+       "Broker location",
+       "On the ESP32-S3 (Wi-Fi SoftAP)",
+       "Separate BLE-to-MQTT bridge"
+      ],
+      [
+       "Transport",
+       "MQTT publish/subscribe",
+       "Direct serial link to one PC"
+      ],
+      [
+       "Alerting",
+       "Threshold per sensor",
+       "One global threshold"
+      ],
+      [
+       "Liveness",
+       "Online/offline timeout per node",
+       "No liveness check"
+      ]
+     ]
+    },
+    {
+     "t": "chart",
+     "h": "Calibration and alert threshold",
+     "type": "line",
+     "labels": [
+      300,
+      350,
+      400,
+      450,
+      500,
+      550,
+      600,
+      650,
+      700,
+      750,
+      800,
+      850,
+      900,
+      950,
+      1000,
+      1050,
+      1100
+     ],
+     "datasets": [
+      {
+       "label": "Pressure (kPa)",
+       "data": [
+        0,
+        0,
+        0,
+        0,
+        0.0,
+        2.5,
+        5.0,
+        7.5,
+        10.0,
+        12.5,
+        15.0,
+        17.5,
+        20.0,
+        22.5,
+        25.0,
+        27.5,
+        30.0
+       ]
+      },
+      {
+       "label": "Warning threshold (10 kPa)",
+       "data": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+       ],
+       "dash": true
+      }
+     ],
+     "x": "Raw ADC reading",
+     "y": "Pressure (kPa)",
+     "note": "The bridge converts the raw reading with a linear calibration, p = (ADC − 500) / 20 kPa, clipped at zero, and flags WARNING at 10 kPa (ADC 700)."
+    },
+    {
+     "t": "code",
+     "h": "Serial-to-MQTT bridge used during bench testing",
+     "lang": "python",
+     "code": "import serial\nimport paho.mqtt.client as mqtt\n\nser = serial.Serial(\"COM14\", 115200, timeout=1)\n\ndef on_message(client, userdata, msg):\n    message = msg.payload.decode()\n    ser.write((\"PHONE:\" + message + \"\\n\").encode())   # echo back to the ESP32\n\nclient = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2)\nclient.on_message = on_message\nclient.connect(\"localhost\", 1883, 60)\nclient.subscribe(\"chola/in100/01/notify\")\nclient.loop_start()\n\nwhile True:\n    line = ser.readline().decode(errors=\"ignore\").strip()\n    if not line.startswith(\"ADC:\"):\n        continue\n    try:\n        adc = float(line.split()[1])\n        pressure = max((adc - 500.0) / 20.0, 0)        # linear calibration, kPa\n        status = \"WARNING\" if pressure >= 10 else \"NORMAL\"\n        client.publish(\"chola/in100/01/notify\",\n                       f\"Pressure {pressure:.1f} kPa | {status}\")\n    except ValueError:\n        pass                                           # drop malformed lines",
+     "note": "Reads ADC lines from the ESP32 over serial, converts them to kPa, classifies them and publishes to the node's MQTT topic. Messages on that topic are echoed back so the round trip can be checked end to end."
+    },
+    {
+     "t": "table",
+     "h": "Message format",
+     "head": [
+      "Field",
+      "Example"
+     ],
+     "rows": [
+      [
+       "Topic",
+       "chola/in100/01/notify"
+      ],
+      [
+       "Payload",
+       "Pressure 12.4 kPa | WARNING"
+      ],
+      [
+       "Broker",
+       "Port 1883, keep-alive 60 s"
+      ]
+     ]
+    },
+    {
+     "t": "text",
+     "h": "Fall detection on mmWave radar",
+     "p": [
+      "On a TI IWR6843AOP radar mounted on a wall at about 2 m, I ran TI's 3D people-tracking configuration and extended the Industrial Visualizer, run from source in Python, with fall detection built on the PC side rather than in firmware. Detection follows a tracked person's height, and a fall is flagged when the height drops sharply and stays low.",
+      "I also added target-tracking plots and automated data logging. The logging produced repeatable test data for tuning the detection logic, so each change could be judged on the same recordings."
+     ]
+    },
+    {
+     "t": "steps",
+     "h": "Fall detection logic",
+     "items": [
+      [
+       "Track",
+       "3D point cloud to tracked targets"
+      ],
+      [
+       "Measure",
+       "Height of each target over time"
+      ],
+      [
+       "Trigger",
+       "Sharp drop in height"
+      ],
+      [
+       "Confirm",
+       "Target stays low"
+      ],
+      [
+       "Alert",
+       "Flag a fall and log it"
+      ]
+     ]
+    },
+    {
+     "t": "text",
+     "h": "Also at CHOLA",
+     "p": [
+      "I liaised with Evolv to integrate AI-based concealed-weapons detection systems into smart security platforms."
+     ]
+    }
+   ],
+   "source": "CHOLA Instruments / TT Innovation and Technology · No confidential data shown",
+   "cat": "eng"
+  },
+  {
+   "id": "solar",
+   "num": "05",
+   "title": "Solar Panel Deployment System",
+   "when": "Year 2 group project · 2025",
+   "tags": [
+    "Mechanism selection",
+    "Sensor integration",
+    "Safety logic"
+   ],
+   "summary": "A foldable solar array that mounts on car roof bars, deploys and retracts automatically, and monitors its own performance.",
+   "img": "solar_wiring.svg",
+   "facts": [
+    [
+     "My lead",
+     "Manufacturing and sensors"
+    ],
+    [
+     "Result",
+     "First overall in the class"
+    ]
+   ],
+   "blocks": [
+    {
+     "t": "text",
+     "h": "Choosing the mechanism",
+     "p": [
+      "Each team member generated concepts using crazy 8s and 6-3-5 sketching, and we shortlisted four. We built simple linkage prototypes to measure each one, then scored them in a Pugh matrix against the hinge-supported scissor as datum. Usable panel area was weighted ×2, because power output was the main risk to feasibility."
+     ]
+    },
+    {
+     "t": "table",
+     "h": "Pugh matrix",
+     "head": [
+      "Criterion",
+      "Hinge scissor",
+      "Horizontal scissor",
+      "4-bar triangle",
+      "Folding"
+     ],
+     "rows": [
+      [
+       "Panel overlap",
+       "datum",
+       "+1",
+       "+1",
+       "−2"
+      ],
+      [
+       "Simplicity (no. of links)",
+       "datum",
+       "−1",
+       "+1",
+       "−1"
+      ],
+      [
+       "Deployed area ratio (×2)",
+       "datum",
+       "+2",
+       "−2",
+       "−1"
+      ],
+      [
+       "Sun versatility",
+       "datum",
+       "+1",
+       "0",
+       "0"
+      ],
+      [
+       "Mass (link length)",
+       "datum",
+       "−1",
+       "+1",
+       "−1"
+      ],
+      [
+       "Total",
+       "0",
+       "+2",
+       "+1",
+       "−5"
+      ]
+     ],
+     "note": "The horizontal scissor won. It is heavier and more complex than the datum, but gives far more usable panel area."
+    },
+    {
+     "t": "figs",
+     "wide": true,
+     "items": [
+      [
+       "solar_wiring.svg",
+       "Hardware connection diagram, redrawn from the team's diagram"
+      ]
+     ]
+    },
+    {
+     "t": "list",
+     "h": "Safety logic",
+     "items": [
+      "A momentary rocker switch prevents accidental operation.",
+      "Proximity sensors stop the drive automatically at fully open and fully closed.",
+      "Ultrasonic sensors were proposed to detect objects in the grooves before the linkage moves.",
+      "An emergency stop acts as a manual fail-safe."
+     ]
+    },
+    {
+     "t": "steps",
+     "h": "Controller states",
+     "items": [
+      [
+       "Closed",
+       "State 0, waiting for deploy"
+      ],
+      [
+       "Opening",
+       "State 1, motor deploying, green LED"
+      ],
+      [
+       "Open",
+       "State 2, yellow LED"
+      ],
+      [
+       "Closing",
+       "State 3, motor retracting, green LED"
+      ],
+      [
+       "Emergency stop",
+       "State 4, motors off, yellow LED"
+      ]
+     ]
+    },
+    {
+     "t": "solarsim",
+     "h": "Try it — the deployment controller",
+     "note": "This runs the same transitions as the Arduino code below. Reversing mid-travel pauses for 0.5 s before driving the other way, and an out-of-limits speed or angle latches the emergency stop."
+    },
+    {
+     "t": "code",
+     "h": "Arduino state machine",
+     "lang": "cpp",
+     "code": "void setup() {\n  // put your setup code here, to run once:\n    pinMode(1, INPUT) ; //control panel open switch (deploy)\n    pinMode(2, INPUT) ; //control panel open switch (retract)\n    pinMode(3, INPUT) ; //mechanism fully opened\n    pinMode(4, INPUT) ; //mechanism fully closed\n    pinMode(5, INPUT) ; //Speed/Angle of the system outside predefined limit\n    pinMode(6, INPUT) ; //emergency button is pressed\n    pinMode(7, OUTPUT) ; //motor deploying\n    pinMode(8, OUTPUT) ; //motor retracting\n    pinMode(9, OUTPUT) ; //GREEN LED TURNS ON\n    pinMode(10, OUTPUT) ; //YELLOW LED TURNS ON\n}\nint state = 0 ; //states: 0=closed,1=opening,2=open,3=closing, 4=emergency stop\n\nvoid loop() {\n    if (state == 0 && digitalRead(1) == HIGH && digitalRead(3) == LOW) {\n        digitalWrite (7, HIGH) ;      \n        digitalWrite (9, HIGH) ;      \n        state = 1 ;\n    }\n    if (state == 1) {\n        \n        if (digitalRead(3) == HIGH) {\n            digitalWrite (7, LOW) ; \n            digitalWrite (9, LOW) ;\n            digitalWrite (10, HIGH);     \n            state = 2 ; \n        }\n        \n        if (digitalRead(2) == HIGH) {\n            digitalWrite (7, LOW) ; \n            digitalWrite (8, LOW) ;      \n            digitalWrite (9, LOW) ;\n            digitalWrite (10,HIGH);\n            delay(500) ;      \n            digitalWrite (8, HIGH);\n            digitalWrite (10, LOW) ; \n            digitalWrite (9, HIGH) ;       \n            state = 3 ;\n        }\n        if (digitalRead(5) == HIGH) {\n          digitalWrite (7, LOW) ; \n          digitalWrite (9, LOW);\n          digitalWrite (10, HIGH);     \n          state = 4 ; \n        }\n    }\n    if (state == 2 && digitalRead(2) == HIGH) {\n        digitalWrite (7, LOW) ;      \n        digitalWrite (8, HIGH) ;\n        digitalWrite (9, HIGH) ;     \n        state = 3 ;\n    }\n    if (state == 3) {\n        if (digitalRead(4) == HIGH) {      \n            digitalWrite (8, LOW);\n            digitalWrite (9, LOW) ;\n            digitalWrite (10,HIGH) ;      \n            state = 0 ;\n        }\n        if (digitalRead(1) == HIGH) {\n           \n            digitalWrite (7, LOW) ;\n            digitalWrite (8, LOW) ;      \n            digitalWrite (9,LOW);\n            digitalWrite (10,HIGH);\n            delay(500) ;      \n            digitalWrite (7, HIGH) ;\n            digitalWrite (10,LOW) ;\n            digitalWrite (9, HIGH);     \n            state = 1 ;\n        }\n        if (digitalRead(5) == HIGH) {\n          digitalWrite (8, LOW) ; \n          digitalWrite (9, LOW);\n          digitalWrite (10, HIGH);     \n          state = 4 ; \n        }\n    } \n    if (state == 4) {\n        digitalWrite(7, LOW);\n        digitalWrite(8, LOW);\n        digitalWrite(9, LOW);  \n        digitalWrite(10, HIGH); \n\n    } else if (digitalRead(4) == HIGH) { \n         digitalWrite(10, LOW); \n         digitalWrite(9, LOW);  \n         state = 0; \n    }\n     \n }"
+    },
+    {
+     "t": "text",
+     "h": "My contribution",
+     "p": [
+      "I led manufacturing and sensor integration for the foldable prototype with real-time performance monitoring, and checked the hardware connection diagram."
+     ]
+    }
+   ],
+   "source": "University of Bristol · Engineering Practice",
+   "cat": "eng"
+  },
+  {
+   "id": "axle",
+   "num": "06",
+   "title": "Quad-bike Rear Axle",
+   "when": "Year 2 group project · 2024",
+   "tags": [
+    "Fusion 360",
+    "FEA",
+    "Shaft sizing",
+    "Bearing selection"
+   ],
+   "summary": "An aftermarket rear axle for an all-terrain quad bike that survives a 1.5 m jump and drives through a 3:1 chain reduction.",
+   "img": "axle_shaft.svg",
+   "facts": [
+    [
+     "Tools",
+     "Fusion 360, FEA"
+    ],
+    [
+     "Team",
+     "4 students"
+    ]
+   ],
+   "blocks": [
+    {
+     "t": "figs",
+     "wide": true,
+     "items": [
+      [
+       "axle_shaft.svg",
+       "Stepped shaft design geometry (schematic, not to scale)"
+      ]
+     ]
+    },
+    {
+     "t": "list",
+     "h": "Inputs and assumptions",
+     "items": [
+      "Rider plus quad bike of 298.3 kg.",
+      "Dynamic loading from a 1.5 m drop, giving a vertical impact force of about 4.1 kN.",
+      "Material with 551 MPa yield strength and 200 GPa modulus.",
+      "A safety factor of 2.5 to cover the uncertainty in the loads."
+     ]
+    },
+    {
+     "t": "list",
+     "h": "Two worst-case load cases",
+     "items": [
+      "Full throttle and full braking together, giving peak torque through the axle with 745.8 N vertical load at the wheels and bearings.",
+      "Landing on the rear right wheel from 1.5 m, giving very uneven loading of 20.8 kN vertical and 5.6 kN horizontal at one bearing. This case set the material and initial diameters."
+     ]
+    },
+    {
+     "t": "table",
+     "h": "Analysis results",
+     "head": [
+      "Quantity",
+      "Value"
+     ],
+     "rows": [
+      [
+       "Vertical impact force from the 1.5 m drop",
+       "4,109.5 N"
+      ],
+      [
+       "Maximum bending moment (simply supported, central load)",
+       "1,335.6 N·m"
+      ],
+      [
+       "Bending stress at 40 mm diameter",
+       "126.3 MPa"
+      ],
+      [
+       "Torsional shear stress",
+       "63.2 MPa"
+      ],
+      [
+       "Torque, full throttle and braking case",
+       "1,073.9 N·m"
+      ],
+      [
+       "Driven sprocket torque (3:1)",
+       "143.1 N·m"
+      ],
+      [
+       "Chain tension",
+       "1,980.8 N"
+      ],
+      [
+       "Material yield strength",
+       "551 MPa"
+      ]
+     ],
+     "note": "Stresses sit well below yield before the 2.5 safety factor is applied. The axle is 1.01 m long, stepping to 59 mm between the bearings and 50 mm at the sprocket, brake and hub seats."
+    },
+    {
+     "t": "list",
+     "h": "Design decisions",
+     "items": [
+      "A 40 mm base diameter, sized from bending and torsion under both cases.",
+      "Steps and fillets at the bearing and sprocket seats to reduce stress concentrations.",
+      "A 19T steel drive and 57T cast-iron driven sprocket for 3:1, with simplex chain at 15.875 mm pitch.",
+      "Chain tension of 1.98 kN checked against the chain's tensile strength.",
+      "A Taper Lock bush (50 mm bore) so the sprocket can be fitted and removed easily."
+     ]
+    },
+    {
+     "t": "text",
+     "h": "Validation",
+     "p": [
+      "Hand calculations were followed by FEA stress and fatigue checks on the Fusion 360 model."
+     ]
+    }
+   ],
+   "source": "University of Bristol · Engineering Practice · Design consultancy brief",
+   "cat": "eng"
+  },
+  {
+   "id": "ai-workflows",
+   "num": "07",
+   "title": "AI in Engineering Workflows",
+   "when": "Magna Steyr · Graz, Austria · Jul–Aug 2025",
+   "tags": [
+    "MBSE",
+    "AI requirements",
+    "Stakeholder workshops"
+   ],
+   "summary": "Assessing where AI could be built into vehicle engineering workflows and what each use would need before it could be adopted.",
+   "stat": [
+    "10+",
+    "stakeholders brought into workshops"
+   ],
+   "facts": [
+    [
+     "Role",
+     "Strategy intern"
+    ],
+    [
+     "Method",
+     "MBSE"
+    ],
+    [
+     "Placement",
+     "IAESTE UK"
+    ]
+   ],
+   "blocks": [
+    {
+     "t": "steps",
+     "h": "How the work ran",
+     "items": [
+      [
+       "Map",
+       "Engineering workflows with MBSE"
+      ],
+      [
+       "Assess",
+       "Where AI could help"
+      ],
+      [
+       "Define",
+       "AI system requirements"
+      ],
+      [
+       "Propose",
+       "Optimisation strategies"
+      ],
+      [
+       "Review",
+       "Stakeholder workshops"
+      ]
+     ]
+    },
+    {
+     "t": "list",
+     "h": "My role",
+     "items": [
+      "Assessed opportunities to integrate AI into engineering workflows using MBSE.",
+      "Defined AI system requirements and proposed optimisation strategies for three engineering programmes.",
+      "Coordinated workshops with 10+ stakeholders to discuss AI requirements and integration across engineering teams."
+     ]
+    },
+    {
+     "t": "text",
+     "h": "Why MBSE",
+     "p": [
+      "Model-Based Systems Engineering describes a system through linked models of its requirements, functions and parts, so each proposed AI use could be traced to the engineering activity it would change."
+     ]
+    },
+    {
+     "t": "list",
+     "h": "Outputs",
+     "items": [
+      "AI integration roadmap for engineering activities.",
+      "Wireframes to show proposed tools to engineers.",
+      "KPI tables to compare options and track adoption.",
+      "Review of on-premises AI infrastructure and computing clusters."
+     ]
+    },
+    {
+     "t": "stats",
+     "items": [
+      [
+       "3",
+       "engineering programmes covered by the requirements and strategies"
+      ],
+      [
+       "10+",
+       "stakeholders brought into the workshops"
+      ]
+     ]
+    }
+   ],
+   "source": "Magna Steyr Fahrzeugtechnik · Advanced Engineering Co-operations and Strategy · No confidential data shown",
+   "cat": "eng"
+  },
+  {
+   "id": "lug",
+   "num": "08",
+   "title": "Lifting Lug FEA",
+   "when": "Year 3 individual coursework · 2025",
+   "tags": [
+    "Abaqus CAE",
+    "Mesh convergence",
+    "Fracture mechanics",
+    "Fatigue"
+   ],
+   "summary": "Checking a lifting lug for a 12,000 kg pressure vessel for stress, deformation, brittle fracture and fatigue crack growth.",
+   "stat": [
+    "136.8 MPa",
+    "peak stress against 355 MPa yield"
+   ],
+   "facts": [
+    [
+     "Tools",
+     "Abaqus CAE"
+    ],
+    [
+     "Material",
+     "S355JR steel"
+    ],
+    [
+     "Work",
+     "Individual"
+    ]
+   ],
+   "blocks": [
+    {
+     "t": "text",
+     "h": "The problem",
+     "p": [
+      "Six lugs, welded to pad plates on the vessel shell, share the 12,000 kg load. The analysis had to show whether one lug stays elastic, where it would fail first, and how often it should be inspected."
+     ]
+    },
+    {
+     "t": "table",
+     "h": "Single-element bounds before the full model",
+     "head": [
+      "Element",
+      "von Mises (MPa)",
+      "Displacement (mm)"
+     ],
+     "rows": [
+      [
+       "3-node CST (lower bound)",
+       "63.72",
+       "0.0078"
+      ],
+      [
+       "8-node Q8 (upper bound)",
+       "199.03",
+       "0.0260"
+      ],
+      [
+       "Full Abaqus model",
+       "136.8",
+       "0.0158"
+      ]
+     ],
+     "note": "The full model falls between the two bounds, as expected."
+    },
+    {
+     "t": "code",
+     "h": "My own 8-node element solver",
+     "lang": "python",
+     "code": "# 8-node serendipity shape functions in natural coordinates (s, v)\nN1 = (-1/4)*(1-s)*(1-v)*(1+s+v)\nN2 = (-1/4)*(1+s)*(1-v)*(1-s+v)\nN3 = (-1/4)*(1+s)*(1+v)*(1-s-v)\nN4 = (-1/4)*(1-s)*(1+v)*(1+s-v)\nN5 = (1/2)*(1-s**2)*(1-v)\nN6 = (1/2)*(1+s)*(1-v**2)\nN7 = (1/2)*(1-s**2)*(1+v)\nN8 = (1/2)*(1-s)*(1-v**2)\n\n# Plane-stress material matrix, E = 209 GPa, nu = 0.3\nD = (E/(1-poisson**2)) * np.array([[1, poisson, 0],\n                                   [poisson, 1, 0],\n                                   [0, 0, (1-poisson)/2]])\n\n# 3 x 3 Gauss quadrature of the element stiffness matrix\nGauss_points = np.array([-np.sqrt(3/5), 0, np.sqrt(3/5)])\nGauss_weight = np.array([5/9, 8/9, 5/9])\nK = zeros(16, 16)\nfor i, s_val in enumerate(Gauss_points):\n    for j, v_val in enumerate(Gauss_points):\n        weight = Gauss_weight[i] * Gauss_weight[j]\n        B, det_J = B_matrix(s_val, v_val, derivatives, x, y)\n        K += B.T @ D @ B * det_J * weight * thickness\n\n# Fix the pad-plate nodes and apply the lug load (58,860 N)\nu = np.linalg.solve(K_tranformed, F_Transformed)",
+     "note": "Written from first principles in Python to bound the Abaqus result before trusting it. A 3-node constant-strain version gave the lower bound."
+    },
+    {
+     "t": "chart",
+     "h": "Bounds against the full model",
+     "type": "bar",
+     "labels": [
+      "3-node CST (lower bound)",
+      "Full Abaqus model",
+      "8-node Q8 (upper bound)"
+     ],
+     "datasets": [
+      {
+       "label": "Peak von Mises stress (MPa)",
+       "data": [
+        63.72,
+        136.8,
+        199.03
+       ],
+       "hi": 1
+      }
+     ],
+     "y": "von Mises stress (MPa)",
+     "yline": [
+      355,
+      "Yield 355 MPa"
+     ],
+     "note": "The full model lands between the single-element bounds and well below yield."
+    },
+    {
+     "t": "list",
+     "h": "Full Abaqus model",
+     "items": [
+      "Full geometry with the pad plate fixed and the load applied through the lifting pin, with contact between pin and lug.",
+      "Quadratic elements, chosen for the curved boundaries, fillets and steep stress gradients at the pin hole.",
+      "A mesh convergence study, refining until the results stopped changing."
+     ]
+    },
+    {
+     "t": "stats",
+     "items": [
+      [
+       "136.8 MPa",
+       "maximum von Mises stress against a yield strength of 355 MPa (factor of 2.6), so the lug stays elastic"
+      ],
+      [
+       "0.0158 mm",
+       "maximum vertical deformation"
+      ],
+      [
+       "12,040",
+       "lifting cycles between inspections"
+      ]
+     ]
+    },
+    {
+     "t": "list",
+     "h": "Failure checks",
+     "items": [
+      "Placed a strain gauge at the weld toe between lug and pad plate, where peak stress occurs, as the earliest sign of yield.",
+      "Assessed brittle fracture at the weld with linear-elastic fracture mechanics.",
+      "Predicted fatigue crack growth over repeated lifts with Paris' law and a crack-growth safety factor of 2."
+     ]
+    }
+   ],
+   "source": "University of Bristol · Applied Solid Mechanics · Summative coursework",
+   "cat": "eng"
+  },
+  {
+   "id": "earlier",
+   "num": "09",
+   "title": "Earlier Work",
+   "when": "2023–2024",
+   "tags": [
+    "Gantry crane",
+    "Air separation",
+    "Vehicle servicing"
+   ],
+   "summary": "A first design-and-make project that set a university lifting record, and two placements in Qatar.",
+   "img": "crane_build.jpeg",
+   "facts": [
+    [
+     "Crane record",
+     "35 kg"
+    ],
+    [
+     "Crane brief",
+     "1 kg minimum"
+    ]
+   ],
+   "blocks": [
+    {
+     "t": "figs",
+     "items": [
+      [
+       "crane_build.jpeg",
+       "The finished crane, with MakerBeam rails on laser-cut plywood supports"
+      ],
+      [
+       "crane_gearbox.jpeg",
+       "3D-printed gearbox and winch on the carriage"
+      ]
+     ]
+    },
+    {
+     "t": "text",
+     "h": "Gantry crane, Year 1 group project",
+     "p": [
+      "The brief was to lift at least 1 kg over a 900 mm by 800 mm obstacle and set it down on the other side. We set ourselves a 3 kg target, used a high-ratio 3D-printed gearbox with a pulley and LEGO hook, and went on to lift 35 kg, a university record."
+     ]
+    },
+    {
+     "t": "table",
+     "head": [
+      "Requirement",
+      "Target",
+      "Limit",
+      "Achieved",
+      "Met"
+     ],
+     "rows": [
+      [
+       "Load lifted",
+       "3 kg",
+       "1 kg",
+       "35 kg (record)",
+       "Yes"
+      ],
+      [
+       "Lift height",
+       "1150 mm",
+       "950 mm",
+       "1200 mm",
+       "Yes"
+      ],
+      [
+       "Cycle time",
+       "4 min 30 s",
+       "5 min",
+       "4 min 47 s",
+       "Yes"
+      ],
+      [
+       "Positioning tolerance",
+       "26 mm",
+       "21 mm",
+       "28 mm",
+       "Yes"
+      ],
+      [
+       "Efficiency",
+       "25%",
+       "22%",
+       "21%",
+       "No"
+      ]
+     ],
+     "note": "From the team's product design specification. The high gear ratio bought load capacity at the cost of speed and efficiency, which fell just short of its limit."
+    },
+    {
+     "t": "text",
+     "h": "Air separation plant, Buzwair Industrial Gases, Doha, 2024",
+     "p": [
+      "I trained on an air separation unit that splits air into oxygen, nitrogen and argon, and on filling cryogenic liquids into dewars and road tankers. I also joined the hydrogen plant commissioning team."
+     ]
+    },
+    {
+     "t": "text",
+     "h": "Ferrari and Maserati service centre, Alfardan Group, Qatar, 2023",
+     "p": [
+      "In June 2023 I worked alongside the technicians on servicing, diagnostics and repair of Ferrari and Maserati cars, including vehicle checks, routine maintenance and support on more complex repairs. In 2021 I also completed a workshop placement with BMW."
+     ]
+    }
+   ],
+   "source": "MENG10006 group report (2024) · Buzwair training notes (2024) · Internship report (2023)",
+   "cat": "eng"
+  },
+  {
+   "id": "ondira",
+   "cat": "software",
+   "title": "Ondira — City Water Quality Platform",
+   "when": "Year 4 group pitch · Smart Cities and Infrastructure · 2026",
+   "tags": [
+    "React",
+    "TypeScript",
+    "Leaflet",
+    "Recharts",
+    "IoT"
+   ],
+   "summary": "A tap-level water quality sensor network for Bristol, sold to water companies, with a live operations dashboard I built as the working prototype.",
+   "img": "ondira_dashboard.jpg",
+   "facts": [
+    [
+     "My role",
+     "Team lead"
+    ],
+    [
+     "Built",
+     "Dashboard prototype"
+    ],
+    [
+     "Stack",
+     "React, TypeScript, Vite"
+    ]
+   ],
+   "blocks": [
+    {
+     "t": "text",
+     "h": "The idea",
+     "p": [
+      "Ondira places small water quality sensors at the tap in one in ten homes, so a water company can see problems in the network as they happen instead of waiting for customer complaints or monthly samples. I led the team and built the dashboard prototype used in the pitch, and wrote the slide on expanding to South Africa, starting in Johannesburg."
+     ]
+    },
+    {
+     "t": "figs",
+     "wide": true,
+     "items": [
+      [
+       "ondira_dashboard.jpg",
+       "Network overview for the water provider, with ranked crew actions and automatic diagnostics"
+      ]
+     ]
+    },
+    {
+     "t": "list",
+     "h": "What the dashboard does",
+     "items": [
+      "Shows 1,000 pilot sensors on a live map of Bristol, coloured by status and grouped into ten zones.",
+      "Runs automatic diagnostics for a possible burst or disturbed main, pathogen risk, treatment works anomalies and regional variation.",
+      "Ranks the actions a crew should take first, by severity and the number of homes each flagged sensor stands for.",
+      "Gives separate views for the water company, the council, landlords and tenants."
+     ]
+    },
+    {
+     "t": "figs",
+     "items": [
+      [
+       "ondira_map.jpg",
+       "City map with sensor status by zone"
+      ],
+      [
+       "ondira_council.jpg",
+       "Read-only council view with zone summaries"
+      ],
+      [
+       "ondira_sensors.jpg",
+       "Incident drill-down listing the affected sensors"
+      ]
+     ]
+    },
+    {
+     "t": "code",
+     "h": "Explainable maintenance priority",
+     "lang": "typescript",
+     "code": "/**\n * Maintenance priority for one sensor, 0-100. Every point comes from a named,\n * inspectable piece of evidence so the ranking can be explained and challenged.\n * `at` should be a coarse timestamp so the result is stable between ticks.\n */\nexport function healthFor(e: Engine, node: SensorNode, at: number): Health {\n  const parts: HealthPart[] = []\n  const actions: string[] = []\n  const st = e.state(node.id)\n\n  const cal = e.calDays(node)\n  parts.push({\n    label: 'Calibration age', max: 30,\n    points: Math.min(30, cal <= 90 ? (cal / 90) * 20 : 20 + ((cal - 90) / 30) * 10),\n    evidence: `${cal.toFixed(0)} days since calibration (interval 90 days)`,\n  })\n  if (cal > 90) actions.push('Recalibrate probes')\n\n  const recent = e.alerts.filter((a) => a.category === 'Water quality' && a.detectedAt > at - 30 * DAY && (a.nodeId === node.id || a.affected.includes(node.id)))\n  parts.push({\n    label: 'Repeated anomalies', max: 25, points: Math.min(25, recent.length * 8),\n    evidence: recent.length ? `${recent.length} water quality alert${recent.length > 1 ? 's' : ''} in the last 30 days` : 'No water quality alerts in the last 30 days',\n  })\n  if (recent.length >= 2) actions.push('Inspect this section of pipework')\n\n  // Variability: has the noise on the turbidity channel grown over the month?\n  let ratio = 1\n  if (!node.offline) {\n    const vals = (from: number, to: number) => e.series(node.id, 'turbidity', from, to, 60).map((d) => d.v).filter((v): v is number => v != null && v < 0.6)\n    const now7 = sd(vals(at - 5 * DAY, at - 0.5 * DAY))\n    const old7 = sd(vals(at - 30 * DAY, at - 25 * DAY))\n    ratio = old7 > 0 ? now7 / old7 : 1\n  }\n  parts.push({\n    label: 'Reading variability', max: 15, points: Math.max(0, Math.min(15, (ratio - 1.1) * 22)),\n    evidence: ratio > 1.15 ? `Turbidity noise is about ${ratio.toFixed(1)}× its level four weeks ago` : 'Turbidity noise is stable against four weeks ago',\n  })\n\n  // Drift: does this pH probe read apart from its neighbours?\n  const peers = nodesOf(node.buildingId).filter((n) => n.id !== node.id && e.state(n.id).online).map((n) => e.latest(n.id)!.v.ph)\n  const own = e.latest(node.id)?.v.ph\n  const offset = st.online && own != null && peers.length && !st.fault.includes('ph') ? own - median(peers) : 0\n  parts.push({\n    label: 'Possible calibration drift', max: 15, points: Math.min(15, Math.max(0, Math.abs(offset) - 0.12) * 40),\n    evidence: Math.abs(offset) > 0.2 ? `pH reads ${offset > 0 ? '+' : ''}${offset.toFixed(2)} against the building median` : 'pH agrees with neighbouring sensors',\n  })\n  if (Math.abs(offset) > 0.3 && cal <= 90) actions.push('Check pH probe against a reference buffer')",
+     "note": "Every point in a sensor's 0 to 100 priority score comes from a named piece of evidence, so an operator can see why one sensor ranks above another."
+    }
+   ],
+   "source": "University of Bristol · Smart Cities and Infrastructure · Dashboard data is simulated demonstration data",
+   "num": "10"
+  },
+  {
+   "id": "m3almeen",
+   "cat": "software",
+   "title": "M3almeen — Home Services Marketplace",
+   "when": "2026",
+   "tags": [
+    "React",
+    "TypeScript",
+    "Vercel",
+    "Arabic RTL"
+   ],
+   "summary": "An AI-assisted marketplace for trusted home services in Beirut and Doha, built as a working prototype with customer, technician, supplier and admin apps.",
+   "stat": [
+    "39",
+    "screens and routes reviewed"
+   ],
+   "facts": [
+    [
+     "Markets",
+     "Beirut, Doha"
+    ],
+    [
+     "Status",
+     "Working prototype"
+    ],
+    [
+     "Live",
+     "m3almeen.vercel.app"
+    ]
+   ],
+   "blocks": [
+    {
+     "t": "text",
+     "h": "The product",
+     "p": [
+      "M3almeen is described as the AI operating layer for trusted home services. AI structures a customer's request and ranks options, while a human dispatcher keeps control at the MVP stage."
+     ]
+    },
+    {
+     "t": "list",
+     "h": "What the prototype covers",
+     "items": [
+      "Responsive desktop and mobile layouts with Arabic right-to-left switching.",
+      "A four-step service request flow, marketplace, cart and checkout.",
+      "Supplier governance, where an approved application creates an unpublished draft storefront the supplier then owns.",
+      "Technician controls and admin governance, four themes and a live design-token editor."
+     ]
+    },
+    {
+     "t": "table",
+     "h": "Scope decisions",
+     "head": [
+      "In version 1",
+      "Left out on purpose"
+     ],
+     "rows": [
+      [
+       "Human-in-the-loop dispatch",
+       "Automated technician matching"
+      ],
+      [
+       "Service requests and checkout",
+       "Live GPS tracking"
+      ],
+      [
+       "Supplier storefronts",
+       "Offline mode and web push"
+      ],
+      [
+       "Single dispatcher",
+       "Multi-dispatcher organisations"
+      ]
+     ]
+    },
+    {
+     "t": "text",
+     "h": "Next",
+     "p": [
+      "Production work still to do includes database persistence, secure authentication, payments and refunds, notifications and audit logging. The native iOS and Android app will be built with Expo and React Native."
+     ]
+    },
+    {
+     "t": "link",
+     "h": "See it live",
+     "url": "https://m3almeen.vercel.app",
+     "label": "Open m3almeen.vercel.app"
+    }
+   ],
+   "source": "Personal project",
+   "num": "11"
+  },
+  {
+   "id": "digital-closet",
+   "cat": "software",
+   "title": "Digital Closet — Fashion App",
+   "when": "2026",
+   "tags": [
+    "React",
+    "TypeScript",
+    "PWA",
+    "Local-first",
+    "SQLite"
+   ],
+   "summary": "A local-first fashion app that organises a wardrobe, suggests outfits from deterministic styling rules and shares looks in one tap.",
+   "stat": [
+    "Local-first",
+    "wardrobe data stays on the device"
+   ],
+   "facts": [
+    [
+     "Stack",
+     "Vite, React, TypeScript"
+    ],
+    [
+     "Storage",
+     "Dexie and OPFS"
+    ],
+    [
+     "Hosting",
+     "Vercel"
+    ]
+   ],
+   "blocks": [
+    {
+     "t": "text",
+     "h": "The product",
+     "p": [
+      "Digital Closet keeps a user's wardrobe on their own device and builds outfits from it. The hero feature is a share engine that turns a look into a 9:16 video or image in one tap."
+     ]
+    },
+    {
+     "t": "list",
+     "h": "Styling engine",
+     "items": [
+      "A SQLite wardrobe database with deterministic fashion rules, including 60-30-10 colour balance, formality clustering, proportion and volume balance, and pattern mixing.",
+      "Compatibility embeddings to score how well pieces go together.",
+      "A gap analysis that ranks missing pieces by how many new outfits each one would unlock."
+     ]
+    },
+    {
+     "t": "list",
+     "h": "Architecture decisions",
+     "items": [
+      "Local-first storage with an anonymous device identity, so the app works without an account.",
+      "Vercel Functions as the proxy for AI calls.",
+      "Capacitor planned for release on both the Play Store and the App Store."
+     ]
+    },
+    {
+     "t": "list",
+     "h": "Launch-readiness audit",
+     "items": [
+      "Wishlist writes bypassed the local-first repository layer, so they would not sync.",
+      "The sync outbox had no quarantine for operations that keep failing.",
+      "PWA icons, an authenticated end-to-end test in CI and a full accessibility pass were still missing."
+     ]
+    }
+   ],
+   "source": "Personal project",
+   "num": "12"
+  }
+ ],
+ "experience": [
+  [
+   "Aug–Sep 2026",
+   "Systems Engineer",
+   "CHOLA Instruments / TT Innovation and Technology, Singapore",
+   "Built a wireless skin-pressure monitoring prototype from sensor to screen, and extended radar visualisation software with Python-based fall detection.",
+   "sensing"
+  ],
+  [
+   "Jul–Aug 2025",
+   "Advanced Engineering Co-operations and Strategy Intern",
+   "Magna Steyr, Graz, Austria",
+   "Assessed opportunities to integrate AI into engineering workflows using MBSE, defined AI system requirements for three engineering programmes and coordinated workshops with 10+ stakeholders.",
+   "ai-workflows"
+  ],
+  [
+   "Jun–Jul 2025",
+   "Engineering Intern",
+   "Dar Al-Handasah",
+   "Produced HVAC and plumbing drawings in AutoCAD and Revit for large commercial developments, alongside load calculations and equipment schedules to check system performance against design specifications.",
+   ""
+  ],
+  [
+   "Aug 2024",
+   "Intern",
+   "iSi Group",
+   "Coordinated international procurement and proposed lean manufacturing improvements to airbag production.",
+   ""
+  ],
+  [
+   "Jul–Aug 2024",
+   "Trainee",
+   "Buzwair Industrial Gases, Doha",
+   "Joined the hydrogen plant commissioning team and carried out gas separation and speciality gas blending, including CO2 extraction from LPG.",
+   "earlier"
+  ],
+  [
+   "2021 and 2023",
+   "Intern",
+   "Ferrari and Maserati; BMW Group (Alfardan Automotive)",
+   "Servicing and mechanical and electrical fault diagnostics on high-performance vehicles.",
+   "earlier"
+  ]
+ ],
+ "skills": [
+  [
+   "Design",
+   "AutoCAD, Revit, Fusion 360, HVAC and plumbing design, load calculations"
+  ],
+  [
+   "Analysis",
+   "FEA, Abaqus CAE, discrete-event simulation (Simio, SimPy), multi-objective optimisation, Design of Experiments"
+  ],
+  [
+   "Software",
+   "Python (SimPy, pymoo, scikit-learn, NumPy, SciPy, paho-mqtt), Python dashboards, Git and GitHub, machine learning"
+  ],
+  [
+   "Web",
+   "React, TypeScript, Vite, Leaflet, Recharts, progressive web apps, Vercel"
+  ],
+  [
+   "Systems",
+   "MBSE and RFLP, BLE, ESP32, MQTT, mmWave radar"
+  ],
+  [
+   "Practical",
+   "Prototype testing and validation, fabrication, gas separation"
+  ]
+ ],
+ "leadership": [
+  [
+   "Course Rep",
+   "Mechanical Engineering, University of Bristol (2026–2027)"
+  ],
+  [
+   "Formula Student AI",
+   "Senior Advisor on sensors, component design and team strategy (2025–2026)"
+  ],
+  [
+   "Lebanese Society",
+   "Founder and President, 100+ members"
+  ],
+  [
+   "Arab Society",
+   "President, sponsorship revenue grown sixfold"
+  ],
+  [
+   "Awards",
+   "Bristol PLUS Award (2025) · Machine Learning Specialisation, DeepLearning.AI (2025–2026)"
+  ],
+  [
+   "Languages",
+   "English, Arabic"
+  ]
+ ],
+ "current": [
+  "MEng project 2026–2027",
+  "IoT digital twin of a university laboratory"
+ ]
+}

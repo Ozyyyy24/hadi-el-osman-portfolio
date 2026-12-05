@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hadi El Osman Portfolio</title>
+<meta name="description" content="Engineering portfolio of Hadi El Osman, MEng Mechanical Engineering, University of Bristol.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm engineering portfolio, confident and factual
+   IDEA: an engineer's project binder, each tab a project you can open
+   PICTURE: the projects' own figures (lattices, diagrams, the crane) on project cards
+   COLOUR and TYPE: navy and white with one orange accent, as in Hadi's PDF portfolio; Barlow Semi Condensed with Source Sans 3
+   LAYOUT: header, profile band, project grid, experience, skills, contact; project pages open in place */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f9,#0b1622);--card:light-dark(#fff,#12212f);--ink:light-dark(#13202e,#e7edf3);--ink2:light-dark(#4a5a6e,#a9b8c8);--line:light-dark(#d9dfe6,#243546);--navy:#0f2a44;--acc:light-dark(#c2410c,#ff8a50);--head:"Barlow Semi Condensed","Segoe UI",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3","Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--head);line-height:1.08;margin:0;text-wrap:balance}
+a{color:inherit}.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+.scroll{overflow-x:auto}html{scroll-padding-top:76px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:10;background:var(--navy);color:#fff}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:8px 20px;flex-wrap:wrap;min-height:60px;padding-block:6px}
+.brand{font-family:var(--head);font-weight:700;font-size:21px;text-decoration:none;letter-spacing:.01em}
+.top nav{display:flex;flex-wrap:wrap;gap:0 4px}
+.top nav a{color:#dbe5ef;text-decoration:none;font-size:15px;padding:10px 10px;border-radius:6px}
+.top nav a:hover,.top nav a:focus-visible{color:#fff;background:#ffffff1a;outline:none}
+</style>
+<header class="top"><div class="wrap">
+<a class="brand" href="#home">Hadi El Osman</a>
+<nav><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+</div></header>
+
+<main id="view"><p class="wrap" style="padding-block:60px">Loading portfolio…</p></main>
+
+<style>
+.hero{background:var(--navy);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;padding-block:clamp(36px,6vw,80px)}
+.hero h1{font-size:clamp(40px,6vw,64px);font-weight:700}
+.hero .role{font-family:var(--head);font-size:clamp(20px,2.4vw,26px);color:#c9d6e4;margin-top:10px;font-weight:500}
+.hero .std{color:#ffb08a;font-weight:600;margin-top:6px}
+.hero p.lead{color:#dfe7ef;max-width:58ch;margin:22px 0 26px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:8px;font-weight:600;text-decoration:none;border:1.5px solid #ffffff55;color:#fff}
+.btn.pri{background:var(--acc);border-color:transparent}
+.btn:hover,.btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.heroimg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.heroimg img{width:100%;aspect-ratio:1;object-fit:contain;background:#fff;border-radius:12px;padding:10px}
+.heroimg figure{margin:0}.heroimg figcaption{font-size:13px;color:#c9d6e4;margin-top:6px}
+.band{padding-block:clamp(36px,5vw,72px)}
+.band h2{font-size:clamp(30px,3.6vw,42px);margin-bottom:8px}
+.band .sub{color:var(--ink2);margin:0 0 28px;max-width:62ch}
+.gh{font-size:24px;margin:26px 0 12px;color:var(--ink2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.card:hover,.card:focus-visible{transform:translateY(-3px);box-shadow:0 10px 26px #0f2a4422;outline:none;border-color:var(--acc)}
+.card .pic{height:180px;background:#fff;display:grid;place-items:center;border-bottom:1px solid var(--line);overflow:hidden}
+.card .pic img{display:block;width:100%;height:180px;object-fit:contain;padding:12px}
+.card .pic.big{background:var(--navy);color:#fff;text-align:center;padding:16px}
+.pic.big b{font-family:var(--head);font-size:44px;display:block;line-height:1}
+.pic.big span{color:#c9d6e4;font-size:15px}
+.card .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.num{font-family:var(--head);color:var(--acc);font-weight:600;font-size:15px}
+.card h3{font-size:24px}
+.card p{margin:0;color:var(--ink2);font-size:16px}
+.when{font-size:14px;color:var(--ink2)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+.tag{font-size:13px;padding:2px 10px;border:1px solid var(--line);border-radius:20px;color:var(--ink2);white-space:nowrap}
+.more{color:var(--acc);font-weight:600;font-size:15px;margin-top:4px}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}}
+</style>
+
+<style>
+.tl{display:grid;gap:0;border-left:2px solid var(--line);margin-left:6px}
+.tl .it{position:relative;padding:0 0 26px 26px}
+.tl .it::before{content:"";position:absolute;left:-8px;top:8px;width:14px;height:14px;border-radius:50%;background:var(--card);border:3px solid var(--acc)}
+.tl .d{font-size:14px;color:var(--ink2);font-weight:600}
+.tl h3{font-size:22px;margin-top:2px}.tl .org{color:var(--ink2);font-weight:600}
+.tl p{margin:6px 0 0;max-width:75ch}
+.tl a{color:var(--acc);font-weight:600;font-size:15px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px}
+.panel h3{font-size:22px;margin-bottom:10px}
+dl.kv{display:grid;grid-template-columns:minmax(90px,max-content) 1fr;gap:8px 16px;margin:0}
+dl.kv dt{font-weight:600}dl.kv dd{margin:0;color:var(--ink2)}
+.contact{background:var(--navy);color:#fff}
+.contact .row{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:14px}
+.contact .row div{font-size:15px;color:#c9d6e4}.contact .row b{display:block;color:#fff;font-size:17px}
+footer{font-size:14px;color:var(--ink2);padding:20px 0 30px}
+</style>
+
+<style>
+.phead{background:var(--navy);color:#fff}
+.phead .wrap{padding-block:clamp(26px,4vw,52px)}
+.back{display:inline-flex;align-items:center;min-height:44px;color:#ffb08a;font-weight:600;text-decoration:none}
+.back:hover,.back:focus-visible{text-decoration:underline;outline:none}
+.phead h1{font-size:clamp(34px,5vw,52px);margin-top:6px}
+.phead .lead{color:#dfe7ef;max-width:70ch;margin:12px 0 0;font-size:18px}
+.facts{display:flex;flex-wrap:wrap;gap:12px 34px;margin-top:22px}
+.facts div{font-size:14px;color:#c9d6e4}.facts b{display:block;color:#fff;font-family:var(--head);font-size:20px;font-weight:600}
+.pbody{display:grid;gap:30px;padding-block:clamp(28px,4vw,52px)}
+.blk h2{font-size:28px;margin-bottom:10px}
+.blk p{max-width:72ch;margin:0 0 10px}
+.blk ul{margin:0;padding-left:20px;max-width:72ch}.blk li{margin:5px 0}
+.blk li::marker{color:var(--acc)}
+.note{color:var(--ink2);font-size:15px;margin-top:10px;max-width:72ch}
+table{border-collapse:collapse;width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;font-size:16px}
+th,td{padding:10px 14px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+thead th{font-family:var(--head);font-size:16px;color:var(--ink2);background:color-mix(in srgb,var(--line) 35%,transparent)}
+tbody tr:last-child td{border-bottom:0}
+.steps{display:flex;flex-wrap:wrap;gap:10px;counter-reset:s}
+.steps div{flex:1 1 150px;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--acc);border-radius:8px;padding:10px 12px;counter-increment:s}
+.steps b{font-family:var(--head);font-size:19px;display:block}.steps b::before{content:counter(s) ". ";color:var(--acc)}
+.steps span{color:var(--ink2);font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+.stats b{font-family:var(--head);font-size:clamp(30px,3.4vw,40px);color:var(--acc);display:block;line-height:1.05;white-space:nowrap}
+.stats span{color:var(--ink2);font-size:15px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.figs.wide{grid-template-columns:1fr}
+.figs figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px}
+.figs img{width:100%;height:auto;display:block;background:#fff;border-radius:6px;max-height:420px;object-fit:contain}
+.figs figcaption{font-size:14px;color:var(--ink2);margin-top:8px}
+.pnav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:20px}
+.pnav a{display:inline-flex;flex-direction:column;min-height:44px;text-decoration:none;max-width:48%}
+.pnav a span{font-size:14px;color:var(--ink2)}.pnav a b{font-family:var(--head);font-size:20px;color:var(--acc)}
+.pnav a:last-child{text-align:right;margin-left:auto}
+.src{font-size:14px;color:var(--ink2)}
+.code{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#0d1b2a}
+.code .bar2{display:flex;justify-content:space-between;align-items:center;padding:6px 8px 6px 14px;background:#132a40;color:#c9d6e4;font-size:14px}
+.code button{font:600 14px/1 inherit;font-family:inherit;color:#fff;background:#ffffff1a;border:0;border-radius:6px;min-height:36px;padding:0 14px;cursor:pointer}
+.code button:hover,.code button:focus-visible{background:#ffffff33;outline:2px solid #ffb08a}
+.code pre{margin:0;padding:14px 16px;overflow-x:auto;font:13.5px/1.55 ui-monospace,"Cascadia Code",Consolas,monospace;color:#e6edf3;max-height:520px}
+.code pre code{font:inherit;background:none;padding:0}
+.hljs-keyword,.hljs-built_in{color:#ff9e64}.hljs-string{color:#9ece6a}.hljs-comment{color:#7f93a8;font-style:italic}.hljs-number{color:#7dcfff}.hljs-title,.hljs-title.function_{color:#7aa2f7}.hljs-params{color:#e6edf3}.hljs-literal{color:#bb9af7}.hljs-subst{color:#e6edf3}
+.chart{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.chart .cv{position:relative;height:320px}
+.chart .cv.tall{height:360px}
+.chart.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.calc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:20px;align-items:center}
+.calc label{display:block;font-weight:600;margin-top:12px}.calc label:first-child{margin-top:0}
+.calc label span{float:right;color:var(--acc);font-family:var(--head);font-size:19px}
+.calc input[type=range]{width:100%;height:44px;accent-color:var(--acc)}
+.calc .out{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.calc .out b{font-family:var(--head);font-size:42px;line-height:1;color:var(--ink);display:block}
+.calc .out span{color:var(--ink2);font-size:15px}
+.calc .cv{position:relative;height:300px}
+.calc .ok{font-weight:600;margin-top:6px;font-size:15px}
+@media(max-width:700px){.calc{grid-template-columns:1fr}}
+.sim{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;display:grid;gap:14px}
+.sim .st{font-family:var(--head);font-size:28px;font-weight:700}
+.leds{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}.leds span{font-size:14px;padding:4px 12px;border-radius:20px;border:1px solid var(--line);color:var(--ink2)}
+.leds span.on{color:#fff;border-color:transparent}#lg.on{background:#2e7d32}#ly.on{background:#c98a00}#lm.on{background:#0f2a44}
+.track{height:34px;background:color-mix(in srgb,var(--line) 60%,transparent);border-radius:6px;position:relative;overflow:hidden}
+.track .panel{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#2f6fb3,#0f2a44);width:0%;transition:width .1s linear}
+.sbtn{display:flex;flex-wrap:wrap;gap:8px}.sbtn button{min-height:44px;padding:0 16px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 15px inherit;font-family:inherit;cursor:pointer}
+.sbtn button:hover,.sbtn button:focus-visible{border-color:var(--acc);outline:none}
+@media(max-width:600px){.pnav a{max-width:100%}}
+</style>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script>
+{
+const view=document.getElementById('view');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let C=null,uid=0,CODES={},CHARTS=[],CALC=false,TCALC=false,SSIM=false,LIVE=[];
+
+const card=p=>`<a class="card" href="#${esc(p.id)}">
+ ${p.img?`<div class="pic"><img src="${esc(p.img)}" alt="" loading="lazy"></div>`:`<div class="pic big"><div><b>${esc(p.stat[0])}</b><span>${esc(p.stat[1])}</span></div></div>`}
+ <div class="body"><span class="num">Project ${esc(p.num)}</span><h3>${esc(p.title)}</h3><span class="when">${esc(p.when)}</span><p>${esc(p.summary)}</p>
+ <div class="tags">${p.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div><span class="more">View project →</span></div></a>`;
+
+function home(){
+ const P=C.person;
+ return `<section class="hero"><div class="wrap"><div>
+  <h1>${esc(P.name)}</h1><div class="role">${esc(P.title)}</div><div class="std">${esc(P.standing)}</div>
+  <p class="lead">${esc(P.intro)}</p>
+  <div class="btns"><a class="btn pri" href="#projects">View projects</a><a class="btn" href="${esc(P.linkedin)}">LinkedIn</a><a class="btn" href="#contact">Contact</a></div></div>
+  <div class="heroimg"><figure><img src="diamond_lattice.png" alt="Diamond TPMS lattice"><figcaption>Diamond lattice, Project 03</figcaption></figure><figure><img src="crane_build.jpeg" alt="Gantry crane built in Year 1"><figcaption>Record-setting gantry crane</figcaption></figure></div>
+ </div></section>
+ <section class="band" id="projects"><div class="wrap"><h2>Projects</h2><p class="sub">Select a project to see the brief, my role, the method and the results.</p>
+  <h3 class="gh">Engineering</h3><div class="grid">${C.projects.filter(p=>p.cat!=='software').map(card).join('')}</div><h3 class="gh">Software and web</h3><div class="grid">${C.projects.filter(p=>p.cat==='software').map(card).join('')}</div></div></section>
+ <section class="band" id="experience" style="background:var(--card);border-block:1px solid var(--line)"><div class="wrap"><h2>Experience</h2><p class="sub">Industry placements across building services, vehicle engineering, industrial gases and sensing.</p>
+  <div class="tl">${C.experience.map(e=>`<div class="it"><div class="d">${esc(e[0])}</div><h3>${esc(e[1])}</h3><div class="org">${esc(e[2])}</div><p>${esc(e[3])}</p>${e[4]?`<a href="#${esc(e[4])}">Related project →</a>`:''}</div>`).join('')}</div></div></section>
+ <section class="band" id="skills"><div class="wrap"><h2>Skills and leadership</h2><p class="sub">Currently working on my MEng project, ${esc(C.current[1].toLowerCase())}.</p>
+  <div class="two"><div class="panel"><h3>Skills</h3><dl class="kv">${C.skills.map(s=>`<dt>${esc(s[0])}</dt><dd>${esc(s[1])}</dd>`).join('')}</dl></div>
+  <div class="panel"><h3>Leadership and awards</h3><dl class="kv">${C.leadership.map(s=>`<dt>${esc(s[0])}</dt><dd>${esc(s[1])}</dd>`).join('')}</dl></div></div></div></section>
+ <section class="band contact" id="contact"><div class="wrap"><h2>Get in touch</h2><p style="color:#dfe7ef;margin:6px 0 0">Open to graduate roles starting in summer 2027.</p>
+  <div class="row"><div>Email<b>${esc(P.email)}</b></div><div>Phone<b>${esc(P.phone)}</b></div><div>Location<b>${esc(P.location)}</b></div></div>
+  <div class="btns" style="margin-top:20px"><a class="btn pri" href="mailto:${esc(P.email)}">Email me</a><a class="btn" href="${esc(P.linkedin)}">LinkedIn</a></div></div></section>`;
+}
+
+function block(b){
+ const h=b.h?`<h2>${esc(b.h)}</h2>`:'';const n=b.note?`<p class="note">${esc(b.note)}</p>`:'';
+ if(b.t==='text')return `<div class="blk">${h}${b.p.map(x=>`<p>${esc(x)}</p>`).join('')}</div>`;
+ if(b.t==='list')return `<div class="blk">${h}<ul>${b.items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
+ if(b.t==='steps')return `<div class="blk">${h}<div class="steps">${b.items.map(x=>`<div><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join('')}</div></div>`;
+ if(b.t==='stats')return `<div class="blk">${h}<div class="stats">${b.items.map(x=>`<div><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join('')}</div>${n}</div>`;
+ if(b.t==='figs')return `<div class="blk">${h}<div class="figs${b.wide?' wide':''}">${b.items.map(x=>`<figure><img src="${esc(x[0])}" alt="${esc(x[1])}" loading="lazy"><figcaption>${esc(x[1])}</figcaption></figure>`).join('')}</div></div>`;
+ if(b.t==='code'){const id='c'+(uid++);CODES[id]=b.code;return `<div class="blk">${h}<div class="code"><div class="bar2"><span>${esc(b.lang||'code')}</span><button type="button" data-copy="${id}">Copy</button></div><pre><code class="language-${esc(b.lang||'plaintext')}">${esc(b.code)}</code></pre></div>${n}</div>`}
+ if(b.t==='chart'){const id='g'+(uid++);CHARTS.push([id,b]);
+   if(b.type==='ci')return `<div class="blk">${h}<div class="chart duo"><div class="cv"><canvas id="${id}a"></canvas></div><div class="cv"><canvas id="${id}b"></canvas></div></div>${n}</div>`;
+   return `<div class="blk">${h}<div class="chart"><div class="cv${b.type==='series'||b.type==='pareto'?' tall':''}"><canvas id="${id}" role="img" aria-label="${esc(b.h||'chart')}"></canvas></div></div>${n}</div>`}
+ if(b.t==='calc'){CALC=true;return `<div class="blk">${h}<div class="calc"><div>
+   <label for="xh">X-ray hours per week <span id="xhv"></span></label><input id="xh" type="range" min="75" max="168" step="0.5" value="75">
+   <label for="xa">X-ray availability <span id="xav"></span></label><input id="xa" type="range" min="85" max="100" step="1" value="100">
+   <div class="out"><b id="xo"></b><span>good parts a week</span><div class="ok" id="xk"></div></div></div>
+   <div class="cv"><canvas id="xchart" role="img" aria-label="Good parts per week against X-ray hours"></canvas></div></div>${n}</div>`}
+ if(b.t==='link')return `<div class="blk">${h}<a class="btn pri" style="color:#fff" href="${esc(b.url)}">${esc(b.label)}</a></div>`;
+ if(b.t==='tpmscalc'){TCALC=true;return `<div class="blk">${h}<div class="calc"><div>
+   <label for="tw">Wall thickness, WT <span id="twv"></span></label><input id="tw" type="range" min="0.4" max="1.0" step="0.01" value="0.60">
+   <label for="tu">Unit cell size, UCS <span id="tuv"></span></label><input id="tu" type="range" min="4" max="6" step="0.05" value="6">
+   <div class="out"><b id="tp"></b><span>predicted porosity</span></div><div class="out"><b id="ts"></b><span>predicted compressive strength</span><div class="ok" id="tk"></div></div></div>
+   <div class="cv"><canvas id="tchart" role="img" aria-label="Design point against the Diamond Pareto front"></canvas></div></div>${n}</div>`}
+ if(b.t==='solarsim'){SSIM=true;return `<div class="blk">${h}<div class="sim"><div class="lamp"><div class="st" id="ss"></div><div class="leds"><span id="lg">Green LED</span><span id="ly">Yellow LED</span><span id="lm">Motor off</span></div>
+   <div class="track"><div class="panel" id="sp"></div></div></div>
+   <div class="sbtn"><button type="button" data-in="deploy">Deploy switch</button><button type="button" data-in="retract">Retract switch</button><button type="button" data-in="fault">Speed or angle out of limits</button><button type="button" data-in="reset">Reset rig</button></div></div>${n}</div>`}
+ if(b.t==='table')return `<div class="blk">${h}<div class="scroll"><table><thead><tr>${b.head.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${b.rows.map(r=>`<tr>${r.map(x=>`<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${n}</div>`;
+ return '';
+}
+
+function project(i){
+ uid=0;CODES={};CHARTS=[];CALC=false;TCALC=false;SSIM=false;
+ const p=C.projects[i],prev=C.projects[i-1],next=C.projects[i+1];
+ return `<section class="phead"><div class="wrap"><a class="back" href="#projects">← All projects</a>
+  <div class="num" style="color:#ffb08a">Project ${esc(p.num)} · ${esc(p.when)}</div><h1>${esc(p.title)}</h1><p class="lead">${esc(p.summary)}</p>
+  <div class="facts">${p.facts.map(f=>`<div>${esc(f[0])}<b>${esc(f[1])}</b></div>`).join('')}</div></div></section>
+  <div class="wrap pbody">${p.blocks.map(block).join('')}
+  <p class="src">${esc(p.source)}</p>
+  <nav class="pnav">${prev?`<a href="#${esc(prev.id)}"><span>← Previous</span><b>${esc(prev.title)}</b></a>`:''}${next?`<a href="#${esc(next.id)}"><span>Next →</span><b>${esc(next.title)}</b></a>`:`<a href="#projects"><span>Back to</span><b>All projects</b></a>`}</nav></div>`;
+}
+
+
+const css=v=>({'--line':'#8896a633','--ink2':'#6b7c90'})[v];
+const PAL=['#0f2a44','#c2410c','#2f6fb3','#6b8e23'];
+function base(o){const ink=css('--ink2')||'#4a5a6e',grid=css('--line')||'#d9dfe6';
+ Chart.defaults.font.family='"Source Sans 3","Segoe UI",Arial,sans-serif';Chart.defaults.font.size=13;Chart.defaults.color=ink;
+ return Object.assign({responsive:true,maintainAspectRatio:false,animation:matchMedia('(prefers-reduced-motion:reduce)').matches?false:{duration:500},
+  plugins:{legend:{labels:{boxWidth:14,usePointStyle:true}}},scales:{x:{grid:{color:grid}},y:{grid:{color:grid}}}},o)}
+const ax=(o,t)=>{o.title={display:!!t,text:t};return o};
+async function series(b,id){
+ if(!window.__d)window.__d={};const d=window.__d[b.src]||(window.__d[b.src]=await fetch(b.src).then(r=>r.json()));
+ const kits=Object.keys(d[b.var]);
+ LIVE.push(new Chart(document.getElementById(id),{type:'line',data:{labels:d.t,datasets:kits.map((k,j)=>({label:'Kit '+k,data:d[b.var][k],borderColor:PAL[j],backgroundColor:PAL[j],borderWidth:1.6,pointRadius:0,spanGaps:true,tension:.25}))},
+  options:base({interaction:{mode:'index',intersect:false},scales:{x:ax({ticks:{maxTicksLimit:innerWidth<520?4:8,maxRotation:0},grid:{color:css('--line')}},'Date and time (8–13 Oct 2026)'),y:ax({grid:{color:css('--line')}},b.y)}})}))}
+function draw(id,b){
+ const el=document.getElementById(id);
+ if(b.type==='series')return series(b,id);
+ if(b.type==='pareto')return pareto(b,id);
+ if(b.type==='ci'){b.groups.forEach((g,gi)=>{const c=document.getElementById(id+(gi?'b':'a'));
+   LIVE.push(new Chart(c,{data:{labels:g.map(i=>b.labels[i]),datasets:[
+    {type:'bar',label:'Bayesian 95% CI',data:g.map(i=>[b.ci[i][0]-b.ci[i][1],b.ci[i][0]+b.ci[i][1]]),backgroundColor:'#2f6fb333',borderColor:'#2f6fb3',borderWidth:1,barPercentage:.45},
+    {type:'scatter',label:'DoE prediction',data:g.map((i,k)=>({x:b.labels[i],y:b.doe[i]})),backgroundColor:'#0f2a44',pointStyle:'rectRot',pointRadius:7},
+    {type:'scatter',label:'Measured',data:g.map((i,k)=>({x:b.labels[i],y:b.meas[i]})),backgroundColor:'#c2410c',pointRadius:7}]},
+    options:base({scales:{x:{type:'category',grid:{display:false}},y:{grid:{color:css('--line')}}}})}))});return}
+ const ds=b.datasets.map((s,j)=>{const col=PAL[j%PAL.length];
+  if(b.type==='bar')return {label:s.label,data:s.data,backgroundColor:s.data.map((_,k)=>k===s.hi?'#c2410c':'#0f2a44cc'),borderRadius:4};
+  if(b.type==='scatter')return {label:s.label,data:s.data.map(p=>({x:p[0],y:p[1]})),backgroundColor:'#0f2a44',pointRadius:4};
+  return {label:s.label,data:s.data,borderColor:s.dash?'#c2410c':col,backgroundColor:s.dash?'#c2410c':col,borderDash:s.dash?[6,4]:[],pointRadius:s.dash?0:3,borderWidth:2}});
+ const o=base({});
+ if(b.horizontal){o.indexAxis='y';o.scales={x:ax({min:0,max:b.max||undefined,grid:{color:css('--line')}},b.x),y:{grid:{display:false}}};o.plugins.legend={display:false}}
+ else{o.scales={x:ax({grid:{color:css('--line')},type:b.type==='scatter'?'linear':'category'},b.x),y:ax({grid:{color:css('--line')},beginAtZero:b.type==='bar'},b.y)};if(b.type!=='line')o.plugins.legend={display:false}}
+ if(b.yline){o.scales.y.suggestedMax=b.yline[0]*1.08;ds.push({type:'line',label:b.yline[1],data:b.labels.map(()=>b.yline[0]),borderColor:'#c2410c',borderDash:[6,4],pointRadius:0,borderWidth:2});o.plugins.legend={display:true}}
+ LIVE.push(new Chart(el,{type:b.type==='scatter'?'scatter':b.type,data:{labels:b.labels,datasets:ds},options:o}))}
+
+async function pareto(b,id){
+ if(!window.__d)window.__d={};const d=(window.__d[b.src]||(window.__d[b.src]=await fetch(b.src).then(r=>r.json())))[b.geo];
+ LIVE.push(new Chart(document.getElementById(id),{type:'scatter',data:{datasets:[
+  {label:'Pareto front (surrogate)',data:d.front.map(p=>({x:p[0],y:p[1]})),showLine:true,borderColor:'#2f6fb3',backgroundColor:'#2f6fb3',pointRadius:2,borderWidth:2.5},
+  {label:'Knee point',data:[{x:d.knee[0],y:d.knee[1]}],backgroundColor:'#c2410c',pointStyle:'star',pointRadius:12,borderColor:'#c2410c',borderWidth:2},
+  {label:'Measured DoE specimens',data:d.doe.map(p=>({x:p[0],y:p[1]})),backgroundColor:'#0f2a4466',pointRadius:3.5}]},
+  options:base({scales:{x:ax({grid:{color:css('--line')}},'Porosity (%)'),y:ax({grid:{color:css('--line')}},'Compressive strength (MPa)')}})}))}
+async function tcalc(){
+ const P=(u,w)=>34.67404+8.75795*u-46.45739*w, S=(u,w)=>26.51172-14.57440*u+65.94161*w-4.51403*u*w+1.46209*u*u-18.10350*w*w;
+ if(!window.__d)window.__d={};const d=(window.__d['tpms.json']||(window.__d['tpms.json']=await fetch('tpms.json').then(r=>r.json())))['Diamond'];
+ const ch=new Chart(document.getElementById('tchart'),{type:'scatter',data:{datasets:[
+  {label:'Pareto front',data:d.front.map(p=>({x:p[0],y:p[1]})),showLine:true,borderColor:'#2f6fb3',pointRadius:0,borderWidth:2},
+  {label:'Your design',data:[],backgroundColor:'#c2410c',pointRadius:8}]},
+  options:base({scales:{x:ax({min:20,max:80,grid:{color:css('--line')}},'Porosity (%)'),y:ax({min:0,max:24,grid:{color:css('--line')}},'Strength (MPa)')}})});
+ LIVE.push(ch);const w=document.getElementById('tw'),u=document.getElementById('tu');
+ const up=()=>{const W=+w.value,U=+u.value,p=P(U,W),s=S(U,W);
+  document.getElementById('twv').textContent=W.toFixed(2)+' mm';document.getElementById('tuv').textContent=U.toFixed(2)+' mm';
+  document.getElementById('tp').textContent=p.toFixed(1)+'%';document.getElementById('ts').textContent=s.toFixed(2)+' MPa';
+  const ok=p>=50&&p<=90&&s>=1.5&&s<=38,k=document.getElementById('tk');k.textContent=ok?'Inside the clinical window':'Outside the clinical window (porosity 50–90%)';k.style.color=ok?'#2e7d32':'#c2410c';
+  ch.data.datasets[1].data=[{x:p,y:s}];ch.update('none')};
+ w.addEventListener('input',up);u.addEventListener('input',up);up()}
+function ssim(){
+ const names=['Closed','Opening','Open','Closing','Emergency stop'];let st=0,pos=0,wait=0,tick=null;
+ const g=document.getElementById('lg'),y=document.getElementById('ly'),m=document.getElementById('lm'),sp=document.getElementById('sp'),ss=document.getElementById('ss');
+ let G=false,Y=false,dir=0;
+ const draw=()=>{ss.textContent=`State ${st} · ${names[st]}`;g.classList.toggle('on',G);y.classList.toggle('on',Y);m.classList.toggle('on',dir!==0);m.textContent=dir>0?'Motor deploying':dir<0?'Motor retracting':'Motor off';sp.style.width=pos+'%'};
+ const step=()=>{if(wait>0){wait--;return draw()}
+  if(st===1){pos=Math.min(100,pos+2);if(pos>=100){dir=0;G=false;Y=true;st=2}}
+  else if(st===3){pos=Math.max(0,pos-2);if(pos<=0){dir=0;G=false;Y=true;st=0}}
+  draw()};
+ const inp=k=>{
+  if(k==='reset'){st=0;pos=0;dir=0;G=false;Y=false;wait=0;return draw()}
+  if(st===4)return draw();
+  if(k==='fault'){if(st===1||st===3){dir=0;G=false;Y=true;st=4}return draw()}
+  if(k==='deploy'){if(st===0&&pos<100){dir=1;G=true;Y=false;st=1}else if(st===3){dir=0;G=false;Y=true;draw();wait=5;setTimeout(()=>{if(st===3){dir=1;Y=false;G=true;st=1;draw()}},500);st=3}}
+  if(k==='retract'){if(st===2){dir=-1;G=true;Y=false;st=3}else if(st===1){dir=0;G=false;Y=true;draw();setTimeout(()=>{if(st===1){dir=-1;Y=false;G=true;st=3;draw()}},500)}}
+  draw()};
+ document.querySelectorAll('[data-in]').forEach(b=>b.addEventListener('click',()=>inp(b.dataset.in)));
+ clearInterval(window.__sim);window.__sim=setInterval(step,60);draw()}
+function calc(){
+ const CT=115.4,Y=0.974,TG=3590,CAP=4070,H=[],hs=document.getElementById('xh'),as=document.getElementById('xa');
+ for(let h=75;h<=168;h+=3)H.push(h);
+ const f=(h,a)=>Math.min(h*3600/CT*a*Y,CAP);
+ const ch=new Chart(document.getElementById('xchart'),{type:'line',data:{labels:H,datasets:[
+  {label:'Good parts / week',data:[],borderColor:'#0f2a44',backgroundColor:'#0f2a44',pointRadius:0,borderWidth:2.5},
+  {label:'Target 3,590',data:H.map(()=>TG),borderColor:'#2e7d32',borderDash:[6,4],pointRadius:0,borderWidth:1.6},
+  {label:'CMM limit ≈4,070',data:H.map(()=>CAP),borderColor:'#7a8798',borderDash:[2,3],pointRadius:0,borderWidth:1.6},
+  {label:'Selected',data:[],type:'scatter',backgroundColor:'#c2410c',pointRadius:7}]},
+  options:base({scales:{x:ax({type:'linear',min:75,max:168,grid:{color:css('--line')}},'X-ray hours per week'),y:ax({min:1800,max:4400,grid:{color:css('--line')}},'Good parts per week')}})});
+ LIVE.push(ch);
+ const up=()=>{const h=+hs.value,a=+as.value/100,g=f(h,a);
+  document.getElementById('xhv').textContent=h+' h';document.getElementById('xav').textContent=Math.round(a*100)+'%';
+  document.getElementById('xo').textContent=Math.round(g).toLocaleString('en-GB');
+  const k=document.getElementById('xk');k.textContent=g>=TG?'Meets the 3,590 target':`${Math.round(TG-g).toLocaleString('en-GB')} short of target`;k.style.color=g>=TG?'#2e7d32':'#c2410c';
+  ch.data.datasets[0].data=H.map(x=>({x,y:f(x,a)}));ch.data.datasets[3].data=[{x:h,y:g}];ch.update('none')};
+ hs.addEventListener('input',up);as.addEventListener('input',up);up()}
+function after(){
+ if(window.hljs)document.querySelectorAll('pre code').forEach(e=>{try{hljs.highlightElement(e)}catch(_){}});
+ if(SSIM)try{ssim()}catch(e){console.error(e)}
+ document.querySelectorAll('[data-copy]').forEach(bn=>bn.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(CODES[bn.dataset.copy]);bn.textContent='Copied'}catch(_){bn.textContent='Select and copy'}setTimeout(()=>bn.textContent='Copy',1600)}));
+ if(!window.Chart)return;
+ CHARTS.forEach(([id,b])=>{try{draw(id,b)}catch(e){console.error(e)}});
+ if(CALC)try{calc()}catch(e){console.error(e)}
+ if(TCALC)tcalc().catch(console.error);
+}
+
+let mode='';
+function route(){
+ if(!C)return;
+ const h=location.hash.slice(1);
+ const i=C.projects.findIndex(p=>p.id===h);
+ if(i>=0){LIVE.forEach(c=>c.destroy());LIVE=[];view.innerHTML=project(i);after();mode='p';document.title=C.projects[i].title+' · Hadi El Osman';window.scrollTo(0,0);return}
+ if(mode!=='h'){view.innerHTML=home();mode='h';document.title='Hadi El Osman Portfolio'}
+ const el=h&&h!=='home'?document.getElementById(h):null;
+ if(el)el.scrollIntoView();else window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+fetch('content.json').then(r=>r.json()).then(j=>{C=j;route()}).catch(()=>{view.innerHTML='<p class="wrap" style="padding-block:60px">The portfolio could not load. Please refresh the page.</p>'});
+}
+</script>
+<footer><div class="wrap">© 2026 Hadi El Osman · Engineering portfolio</div></footer>
+</body>
+</html>

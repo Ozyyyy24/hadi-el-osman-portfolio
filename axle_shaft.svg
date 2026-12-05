@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif" viewBox="0 0 1000 170" >
+    <g fill="#e7ecf2" stroke="#0f2a44" stroke-width="1.6">
+      <rect x="40"  y="66" width="120" height="40"/>   <!-- hub 50 -->
+      <rect x="160" y="70" width="70"  height="32"/>   <!-- 40 -->
+      <rect x="230" y="56" width="90"  height="60"/>   <!-- bearing seat 59 -->
+      <rect x="320" y="56" width="360" height="60"/>   <!-- between bearings 59 -->
+      <rect x="680" y="56" width="90"  height="60"/>   <!-- bearing seat -->
+      <rect x="770" y="66" width="90"  height="40"/>   <!-- sprocket 50 -->
+      <rect x="860" y="66" width="100" height="40"/>   <!-- brake / hub 50 -->
+    </g>
+    <g fill="none" stroke="#d9480f" stroke-width="2">
+      <rect x="236" y="48" width="78" height="76" rx="3"/>
+      <rect x="686" y="48" width="78" height="76" rx="3"/>
+    </g>
+    <rect x="790" y="28" width="50" height="116" rx="4" fill="none" stroke="#2f6fb3" stroke-width="2"/>
+    <g font-size="12" fill="#13202e" text-anchor="middle">
+      <text x="100" y="140">Wheel hub · Ø50</text>
+      <text x="275" y="140">Bearing</text>
+      <text x="500" y="45">Ø59 between bearings</text>
+      <text x="725" y="140">Bearing</text>
+      <text x="815" y="20" fill="#2f6fb3">57T sprocket · Ø50</text>
+      <text x="910" y="140">Brake / hub · Ø50</text>
+      <text x="195" y="60">Ø40</text>
+    </g>
+    <g stroke="#7a8798" stroke-width="1" fill="none"><path d="M40,160 L960,160"/><path d="M40,154 L40,166"/><path d="M960,154 L960,166"/></g>
+    <text x="500" y="156" font-size="12" text-anchor="middle" fill="#44546a" style="paint-order:stroke" stroke="#fff" stroke-width="6">overall length 1.01 m</text>
+  </svg>
